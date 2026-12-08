@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncli/codegen"
+
+import {
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct CliGenerator {
+}
+pub fn CliGenerator::new() -> Self
+pub impl @gen.Generator for CliGenerator
+
+// Type aliases
+
+// Traits

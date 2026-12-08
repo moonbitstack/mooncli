@@ -1,2 +1,10 @@
-// What this package implements, and a first-hand link to the specification it
-// implements. A package without that link is not finished.
+// Zero-IO command-line interface framework over moonbitlang/core/argparse and
+// 4-layer configuration merging (Preset < Config < Env < Cli) via moonknob, plus
+// deterministic shell completions without compiler AST dependencies.
+// https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html
+
+import {
+  "moonbitlang/core/argparse",
+  "moonbitlang/core/string",
+  "moonbitstack/moonknob",
+}

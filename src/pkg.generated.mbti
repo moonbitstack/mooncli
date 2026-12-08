@@ -1,12 +1,116 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbitstack/CHANGE-ME"
+package "moonbitstack/mooncli"
+
+import {
+  "moonbitlang/core/debug",
+}
 
 // Values
-pub fn greet(StringView) -> String
+pub fn complete(Spec, Shell) -> String
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  ParseFailed(String)
+  InvalidValue(key~ : String, expected~ : String, got~ : String)
+  MissingRequired(String)
+}
+pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ArgSpec {
+  name : String
+  about : String
+  env : String?
+  config_key : String?
+  default_val : String?
+  required : Bool
+  multiple : Bool
+}
+pub fn ArgSpec::of(String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FlagSpec {
+  name : String
+  short : Char?
+  long : String?
+  about : String
+  env : String?
+  config_key : String?
+  default_val : Bool
+  count : Bool
+  global : Bool
+}
+pub fn FlagSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : Bool, count? : Bool, global? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Layer {
+  Preset
+  Config
+  Env
+  Cli
+}
+pub impl Show for Layer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OptSpec {
+  name : String
+  short : Char?
+  long : String?
+  about : String
+  env : String?
+  config_key : String?
+  default_val : String?
+  required : Bool
+  multiple : Bool
+  global : Bool
+}
+pub fn OptSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool, global? : Bool) -> Self
+
+pub(all) enum Outcome {
+  Run(Resolved)
+  Help(String)
+  Version(String)
+}
+
+pub struct Resolved {
+  // private fields
+}
+pub fn Resolved::count(Self, String) -> Int32
+pub fn Resolved::flag(Self, String) -> Bool
+pub fn Resolved::get_bool(Self, String) -> Bool? raise Refused
+pub fn Resolved::get_double(Self, String) -> Double? raise Refused
+pub fn Resolved::get_int(Self, String) -> Int32? raise Refused
+pub fn Resolved::get_int64(Self, String) -> Int64? raise Refused
+pub fn Resolved::get_string(Self, String) -> String?
+pub fn Resolved::get_strings(Self, String) -> ArrayView[String]
+pub fn Resolved::layer_of(Self, String) -> Layer?
+pub fn Resolved::require_string(Self, String) -> String raise Refused
+pub fn Resolved::subcommand(Self) -> (String, Self)?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Shell {
+  Bash
+  Zsh
+  Fish
+  Pwsh
+}
+pub impl Show for Shell
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Spec {
+  name : String
+  version : String?
+  about : String
+  flags : Array[FlagSpec]
+  options : Array[OptSpec]
+  positionals : Array[ArgSpec]
+  subcommands : Array[Spec]
+}
+pub fn Spec::help(Self) -> String
+pub fn Spec::of(String, version? : String, about? : String, flags? : Array[FlagSpec], options? : Array[OptSpec], positionals? : Array[ArgSpec], subcommands? : Array[Self]) -> Self
+pub fn Spec::parse(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String]) -> Outcome raise Refused
 
 // Type aliases
 

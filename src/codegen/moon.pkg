@@ -1,0 +1,9 @@
+// Code generator translating `#cli.cmd`, `#cli.flag`, `#cli.opt`, and `#cli.arg`
+// struct attributes into typed `@mooncli.Spec` and `Resolved` decoders using `moonast`.
+// https://github.com/moonbitstack/moonast
+
+import {
+  "moonbitstack/moonast/attr",
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+}

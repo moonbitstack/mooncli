@@ -1,0 +1,11 @@
+// Generator binary producing CLI specs and decoders from `#cli` attributes.
+// https://github.com/moonbitstack/moonast
+pkgtype(kind: "executable")
+
+supported_targets = "+native+wasm"
+
+import {
+  "moonbitstack/mooncli/codegen",
+  "moonbitstack/moonast/cli",
+  "moonbitlang/core/env",
+}

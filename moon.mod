@@ -1,15 +1,29 @@
-name = "moonbitstack/CHANGE-ME"
+name = "moonbitstack/mooncli"
 
-version = "0.1.0"
+version = "0.0.1"
+
+import {
+  "moonbitstack/moonknob@0.2.2",
+  "moonbitstack/moonast@0.3.3",
+}
 
 readme = "README.md"
 
-repository = "https://github.com/moonbitstack/CHANGE-ME"
+repository = "https://github.com/moonbitstack/mooncli"
 
 license = "Apache-2.0"
 
-keywords = [ "moonbit", "CHANGE-ME" ]
+keywords = [
+  "cli",
+  "argparse",
+  "config",
+  "completions",
+  "shell",
+  "codegen",
+  "moonast",
+  "moonbit",
+]
 
-description = "One sentence saying what this is and what it is not."
+description = "Zero-IO command-line interface framework, 4-layer config merging, shell completions, and moonast codegen for MoonBit."
 
 source = "src"
