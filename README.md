@@ -35,6 +35,10 @@ match spec.parse(["--port", "9090"][:], config={ "port": "8000" }, env={ "WORKER
 moon add moonbitstack/mooncli
 ```
 
+## Conformance
+
+- 4-layer config precedence (`Preset < Config < Env < Cli`), help layout, and shell completion generation verified with Z3 (`scripts/verify_formal.py`) and 4-target tests.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

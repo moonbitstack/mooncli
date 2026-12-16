@@ -1,6 +1,6 @@
 name = "moonbitstack/mooncli"
 
-version = "0.0.1"
+version = "0.1.0"
 
 import {
   "moonbitstack/moonknob@0.2.2",
