@@ -7,12 +7,13 @@
 pub(all) struct CliGenerator {}
 
 ///|
-/// Construct a `CliGenerator`.
+/// Construct a generator for `#cli.cmd`, `#cli.flag`, `#cli.opt`, and `#cli.arg`.
 pub fn CliGenerator::new() -> CliGenerator {
   CliGenerator::{ }
 }
 
 ///|
+/// Report the generator name used by `moonast` dispatch.
 pub impl @gen.Generator for CliGenerator with fn name(_) {
   "mooncli"
 }
@@ -128,6 +129,7 @@ fn render_field_decoder(
 }
 
 ///|
+/// Translate annotated structs into `cli_spec()` and `from_resolved()` definitions.
 pub impl @gen.Generator for CliGenerator with fn generate(_, decls) {
   let cmd_schema = @attr.Spec::new("cli.cmd")
     .optional("name", Str)

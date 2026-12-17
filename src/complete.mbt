@@ -5,13 +5,18 @@
 /// Target shell dialect for deterministic completion script generation.
 #derive(Eq, Debug)
 pub(all) enum Shell {
+  /// GNU Bash completion through `complete -F`.
   Bash
+  /// Zsh completion through a `#compdef` function using `_describe`.
   Zsh
+  /// Fish completion through `complete -c` commands.
   Fish
+  /// Pwsh completion through `Register-ArgumentCompleter -Native`.
   Pwsh
 }
 
 ///|
+/// Format a shell name.
 pub impl Show for Shell with fn output(self, logger) {
   match self {
     Bash => logger.write_string("Bash")

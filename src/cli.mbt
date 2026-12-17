@@ -5,13 +5,18 @@
 /// Precedence layer that supplied the resolved value (`Preset < Config < Env < Cli`).
 #derive(Eq, Debug)
 pub(all) enum Layer {
+  /// Fallback value declared on the `Spec`.
   Preset
+  /// Value from the config map.
   Config
+  /// Value from the environment map.
   Env
+  /// Value from argv; highest priority.
   Cli
 }
 
 ///|
+/// Format a layer name (`Preset`, `Config`, `Env`, or `Cli`).
 pub impl Show for Layer with fn output(self, logger) {
   match self {
     Preset => logger.write_string("Preset")
@@ -25,12 +30,16 @@ pub impl Show for Layer with fn output(self, logger) {
 /// Why CLI specification compilation, parsing, or value conversion was refused.
 #derive(Eq, Debug)
 pub(all) suberror Refused {
-  ParseFailed(String) // Underlying argument parser rejected flags, options, or arity.
-  InvalidValue(key~ : String, expected~ : String, got~ : String) // String value failed typed conversion.
-  MissingRequired(String) // Required argument or subcommand value was absent across all layers.
+  /// Underlying argument parser rejected flags, options, or arity.
+  ParseFailed(String)
+  /// String value failed typed conversion for `key`.
+  InvalidValue(key~ : String, expected~ : String, got~ : String)
+  /// Required option or positional was absent across all layers.
+  MissingRequired(String)
 }
 
 ///|
+/// Render a refusal variant for diagnostics.
 pub impl Show for Refused with fn output(self, logger) {
   match self {
     ParseFailed(msg) => logger.write_string("ParseFailed(\"\{msg}\")")
@@ -46,19 +55,28 @@ pub impl Show for Refused with fn output(self, logger) {
 /// Boolean or counted switch flag definition.
 #derive(Eq, Debug)
 pub(all) struct FlagSpec {
+  /// Value key returned by `Resolved::flag` and `Resolved::count`.
   name : String
+  /// Single-character alias, e.g. `-v`.
   short : Char?
+  /// Long name without leading dashes, e.g. `verbose`.
   long : String?
+  /// One-line description shown in help text and completions.
   about : String
+  /// Environment variable read when the flag is absent from argv and config.
   env : String?
+  /// Config map key; defaults to `name` when omitted.
   config_key : String?
+  /// Boolean value used when no layer supplies the flag.
   default_val : Bool
+  /// When true, repeated occurrences accumulate in `Resolved::count`.
   count : Bool
+  /// When true, the flag is accepted by nested subcommands too.
   global : Bool
 }
 
 ///|
-/// Construct a boolean flag specification.
+/// Construct a boolean flag specification; set `count=true` for repeatable flags.
 pub fn FlagSpec::of(
   name : String,
   short? : Char,
@@ -77,20 +95,30 @@ pub fn FlagSpec::of(
 /// Key-value CLI option definition supporting Preset < Config < Env < Cli resolution.
 #derive(Eq, Debug)
 pub(all) struct OptSpec {
+  /// Value key returned by `Resolved::get_string` and its typed siblings.
   name : String
+  /// Single-character alias, e.g. `-p`.
   short : Char?
+  /// Long name without leading dashes, e.g. `port`.
   long : String?
+  /// One-line description shown in help text and completions.
   about : String
+  /// Environment variable read for the option value.
   env : String?
+  /// Config map key; defaults to `name` when omitted.
   config_key : String?
+  /// Preset string used when no higher layer supplies a value.
   default_val : String?
+  /// Raise `MissingRequired` when no layer supplies a value.
   required : Bool
+  /// Accumulate repeated occurrences in `Resolved::get_strings`.
   multiple : Bool
+  /// Accepted by nested subcommands too.
   global : Bool
 }
 
 ///|
-/// Construct an option specification.
+/// Construct an option specification that takes values from any layer.
 pub fn OptSpec::of(
   name : String,
   short? : Char,
@@ -121,12 +149,19 @@ pub fn OptSpec::of(
 /// Positional argument definition.
 #derive(Eq, Debug)
 pub(all) struct ArgSpec {
+  /// Key returned by `Resolved::get_string` and its typed siblings.
   name : String
+  /// One-line description shown in help text.
   about : String
+  /// Environment variable read for the positional value.
   env : String?
+  /// Config map key; defaults to `name` when omitted.
   config_key : String?
+  /// Preset string used when argv and other layers are absent.
   default_val : String?
+  /// Reject an invocation that omits this positional.
   required : Bool
+  /// Consume one or more values into `Resolved::get_strings`.
   multiple : Bool
 }
 
@@ -148,17 +183,24 @@ pub fn ArgSpec::of(
 /// Declarative CLI command tree convertible to `@argparse.Command` and shell completions.
 #derive(Eq, Debug)
 pub(all) struct Spec {
+  /// Command name shown in usage text and matched as a subcommand.
   name : String
+  /// Version reported by `--version`; `None` hides the flag.
   version : String?
+  /// One-line command description shown in help text.
   about : String
+  /// Boolean or counted switch flags accepted by this command.
   flags : Array[FlagSpec]
+  /// Value-taking options accepted by this command.
   options : Array[OptSpec]
+  /// Positional arguments consumed in declaration order.
   positionals : Array[ArgSpec]
+  /// Nested command nodes dispatched by the first free token.
   subcommands : Array[Spec]
 }
 
 ///|
-/// Construct a `Spec` command node.
+/// Construct a `Spec` command node. Omitted arrays default to empty; omit `version` to hide `--version`.
 pub fn Spec::of(
   name : String,
   version? : String,
@@ -184,8 +226,11 @@ pub struct Resolved {
 ///|
 /// Result of parsing CLI arguments without performing I/O.
 pub(all) enum Outcome {
+  /// Parsing succeeded; values are ready to read.
   Run(Resolved)
+  /// Help was requested; carries rendered help text.
   Help(String)
+  /// Version was requested; carries rendered version text.
   Version(String)
 }
 
