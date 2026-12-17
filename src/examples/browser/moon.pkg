@@ -1,0 +1,10 @@
+// Site engine: mooncli compiled to a JavaScript foreign library for the live
+// console on the playground page. The browser sends strings in and renders the
+// JSON that mooncli's own parser, help renderer, and completion generator emit.
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+import {
+  "moonbitstack/mooncli",
+}
