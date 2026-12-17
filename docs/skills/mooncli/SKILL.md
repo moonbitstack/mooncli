@@ -38,3 +38,10 @@ test "cli completions" {
   assert_true(bash.contains("_app_complete"))
 }
 ```
+
+## Things to remember
+
+- `Spec::parse(argv, env=..., config=...)` is pure: it never reads the process environment, filesystem, or argv. Build the maps yourself.
+- The precedence lattice is `Preset < Config < Env < Cli`. Use `layer_of` when an application needs to explain where a value came from.
+- `parse` returns `Outcome`: `Run(r)`, `Help(text)`, or `Version(text)`. Typed getters (`get_int`, `get_strings`, and others) raise `Refused` with `InvalidValue` or `MissingRequired`; they are not thrown from `parse`.
+- `moonbitstack/mooncli/codegen` is a separate package using `moonast`; the root runtime has no compiler dependency. Generate decoders with the bundled `cmd/cligen` executable.

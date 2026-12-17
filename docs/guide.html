@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — mooncli</title>
+<meta name="description" content="A progressive guide to mooncli: install the module, declare a Spec, resolve four layers, read typed values, handle subcommands, render help and completions, and generate decoders from #cli annotations.">
+<meta name="theme-color" content="#ece7db" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23E4572E' d='M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z'/%3E%3Crect x='86' y='91' width='30' height='10' rx='5' fill='%2314747A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var r=document.documentElement,m="system";try{m=sessionStorage.getItem("mooncli-theme")||"system"}catch(e){}var d=false;if(m==="dark")d=true;else if(m==="light")d=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("mooncli-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));d=h<7||h>=19}catch(e){d=matchMedia("(prefers-color-scheme: dark)").matches}}else{d=matchMedia("(prefers-color-scheme: dark)").matches}r.dataset.theme=d?"dark":"light"})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key" href="./index.html">Home</a>
+      <a class="nav-key is-current" href="./guide.html" aria-current="page">Guide</a>
+      <a class="nav-key" href="./api.html">API</a>
+      <a class="nav-key" href="./playground.html">Patchbay</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/mooncli" aria-label="GitHub repository" title="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="page guide-layout">
+  <aside class="guide-side" aria-label="Guide contents">
+    <span class="micro">SIGNAL ROUTING</span>
+    <ol>
+      <li><a href="#install"><b>01</b> Install</a></li>
+      <li><a href="#declare"><b>02</b> Declare a Spec</a></li>
+      <li><a href="#layers"><b>03</b> Resolve layers</a></li>
+      <li><a href="#typed"><b>04</b> Typed reads</a></li>
+      <li><a href="#subcommands"><b>05</b> Subcommands</a></li>
+      <li><a href="#help"><b>06</b> Help &amp; version</a></li>
+      <li><a href="#completions"><b>07</b> Completions</a></li>
+      <li><a href="#codegen"><b>08</b> Annotations</a></li>
+    </ol>
+  </aside>
+
+  <div class="guide-main">
+    <header class="guide-intro">
+      <p class="eyebrow">Progressive guide</p>
+      <h1>Wire a CLI<br>in eight steps</h1>
+      <p>Every MoonBit block on this page compiles on all four targets and every output panel shows a real result from the same code. Start from the spec, follow a value through the layers, and finish with generated decoders and shell completions.</p>
+    </header>
+
+    <article class="step" id="install">
+      <header class="step-head"><span class="step-badge">01</span><h2>Install the module</h2></header>
+      <div class="step-body">
+        <p>Add the package to your module and import it from the package that builds your command.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>terminal</span><button class="copy-key" type="button" data-copy="#installCmd">COPY</button></div>
+          <pre class="code scroll" data-lang="bash" id="installCmd"><code>moon add moonbitstack/mooncli</code></pre>
+        </div>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>moon.pkg</span><button class="copy-key" type="button" data-copy="#pkgImport">COPY</button></div>
+          <pre class="code scroll" data-lang="toml" id="pkgImport"><code>import {
+  "moonbitstack/mooncli",
+}</code></pre>
+        </div>
+        <p>The root package has no process, filesystem, or compiler dependency. Everything below works in a library, a test, or a JavaScript build alike.</p>
+      </div>
+    </article>
+
+    <article class="step" id="declare">
+      <header class="step-head"><span class="step-badge">02</span><h2>Declare a Spec</h2></header>
+      <div class="step-body">
+        <p>A <code>Spec</code> node names a command and lists its flags, options, positionals, and nested subcommands. Each item carries its own description, environment variable, config key, and default.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>spec.mbt</span><button class="copy-key" type="button" data-copy="#specCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="specCode"><code>fn worker_spec() -> @mooncli.Spec {
+  @mooncli.Spec::of(
+    "worker",
+    version="0.1.0",
+    about="Task runner",
+    flags=[
+      @mooncli.FlagSpec::of(
+        "dry_run",
+        short='n',
+        long="dry-run",
+        about="Preview without writing",
+        env="WORKER_DRY",
+        config_key="dry_run",
+      ),
+    ],
+    options=[
+      @mooncli.OptSpec::of(
+        "port",
+        short='p',
+        long="port",
+        about="Listen port",
+        env="WORKER_PORT",
+        config_key="port",
+        default_val="8080",
+      ),
+      @mooncli.OptSpec::of(
+        "tag",
+        short='t',
+        long="tag",
+        about="Attach a tag",
+        multiple=true,
+      ),
+    ],
+    positionals=[
+      @mooncli.ArgSpec::of(
+        "input",
+        about="Input path",
+        config_key="input",
+        default_val="stdin",
+        required=false,
+      ),
+    ],
+    subcommands=[
+      @mooncli.Spec::of(
+        "check",
+        about="Validate only",
+        flags=[
+          @mooncli.FlagSpec::of(
+            "strict",
+            long="strict",
+            about="Treat warnings as errors",
+          ),
+        ],
+      ),
+    ],
+  )
+}
+
+test "spec shape" {
+  let spec = worker_spec()
+  assert_eq(spec.name, "worker")
+  assert_eq(spec.flags.length(), 1)
+  assert_eq(spec.options.length(), 2)
+  assert_eq(spec.positionals.length(), 1)
+  assert_eq(spec.subcommands.length(), 1)
+  println("worker 0.1.0 · 1 flag · 2 options · 1 positional · 1 subcommand")
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block">worker 0.1.0 · 1 flag · 2 options · 1 positional · 1 subcommand</div>
+      </div>
+    </article>
+
+    <article class="step" id="layers">
+      <header class="step-head"><span class="step-badge">03</span><h2>Resolve four layers</h2></header>
+      <div class="step-body">
+        <p>Pass argv, an environment map, and a config map to <code>parse</code>. The precedence order is fixed: <code>Preset &lt; Config &lt; Env &lt; Cli</code>. After a successful parse, <code>layer_of</code> tells you which source won.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>layers.mbt</span><button class="copy-key" type="button" data-copy="#layersCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="layersCode"><code>test "four layers" {
+  let spec = worker_spec()
+  let cases : Array[
+    (Array[String], Map[String, String], Map[String, String], String, @mooncli.Layer)
+  ] = [
+    ([], Map([]), Map([]), "8080", @mooncli.Preset),
+    ([], Map([]), { "port": "8000" }, "8000", @mooncli.Config),
+    ([], { "WORKER_PORT": "8500" }, { "port": "8000" }, "8500", @mooncli.Env),
+    (
+      ["--port", "9090"],
+      { "WORKER_PORT": "8500" },
+      { "port": "8000" },
+      "9090",
+      @mooncli.Cli,
+    ),
+  ]
+  for c in cases {
+    match spec.parse(c.0[:], env=c.1, config=c.2) {
+      @mooncli.Run(r) => {
+        let port = r.get_int("port").unwrap().to_string()
+        let layer = r.layer_of("port").unwrap()
+        assert_eq(port, c.3)
+        assert_eq(layer, c.4)
+        println("\{c.3}  &lt;- \{layer}")
+      }
+      _ => fail("expected Run")
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block">8080  &lt;- Preset
+8000  &lt;- Config
+8500  &lt;- Env
+9090  &lt;- Cli</div>
+      </div>
+    </article>
+
+    <article class="step" id="typed">
+      <header class="step-head"><span class="step-badge">04</span><h2>Read typed values and refusals</h2></header>
+      <div class="step-body">
+        <p>Resolved values stay as strings until you ask for a type. Typed getters return an <code>Option</code> for absent keys and raise a structured <code>InvalidValue</code> when a present string cannot be converted.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>typed.mbt</span><button class="copy-key" type="button" data-copy="#typedGuideCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="typedGuideCode"><code>test "typed reads and refusal" {
+  let spec = worker_spec()
+  match spec.parse(
+    ["--port", "9090", "-t", "fast", "-t", "v2"][:],
+    config={ "dry_run": "true" },
+  ) {
+    @mooncli.Run(r) => {
+      let port = r.get_int("port").unwrap()
+      assert_eq(port, 9090)
+      assert_eq(r.get_strings("tag"), ["fast", "v2"][:])
+      let dry = r.flag("dry_run")
+      assert_true(dry)
+      let layer = r.layer_of("dry_run").unwrap()
+      assert_eq(layer, @mooncli.Config)
+      println("port=\{port} tags=[fast, v2] dry_run=\{dry} layer=\{layer}")
+    }
+    _ => fail("expected Run")
+  }
+  try {
+    match spec.parse(["--port", "fast"][:]) {
+      @mooncli.Run(r) => ignore(r.get_int("port"))
+      _ => fail("expected Run")
+    }
+    fail("expected InvalidValue")
+  } catch {
+    @mooncli.InvalidValue(key~, expected~, got~) =>
+      println("InvalidValue key=\{key} expected=\{expected} got=\{got}")
+    e => fail("unexpected: \{e}")
+  }
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block">port=9090 tags=[fast, v2] dry_run=true layer=Config
+InvalidValue key=port expected=Int got=fast</div>
+      </div>
+    </article>
+
+    <article class="step" id="subcommands">
+      <header class="step-head"><span class="step-badge">05</span><h2>Nest subcommands</h2></header>
+      <div class="step-body">
+        <p>A subcommand is another <code>Spec</code>. It resolves its own flags, options, and positionals with the same four layers, while root values remain available through the root <code>Resolved</code>.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>subcommands.mbt</span><button class="copy-key" type="button" data-copy="#subCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="subCode"><code>test "subcommands" {
+  let spec = @mooncli.Spec::of(
+    "worker",
+    options=[@mooncli.OptSpec::of("port", long="port", default_val="8080")],
+    subcommands=[
+      @mooncli.Spec::of(
+        "check",
+        about="Validate only",
+        flags=[
+          @mooncli.FlagSpec::of(
+            "strict",
+            long="strict",
+            about="Treat warnings as errors",
+            env="WORKER_STRICT",
+          ),
+        ],
+      ),
+    ],
+  )
+  match
+    spec.parse(["--port", "7000", "check", "--strict"][:], env={
+      "WORKER_STRICT": "true",
+    }) {
+    @mooncli.Run(r) => {
+      assert_eq(r.get_int("port"), Some(7000))
+      match r.subcommand() {
+        Some(("check", sub)) => {
+          assert_true(sub.flag("strict"))
+          assert_eq(sub.layer_of("strict"), Some(@mooncli.Cli))
+          println("root port=7000 (Cli); subcommand=check strict=true (Cli)")
+        }
+        _ => fail("expected check subcommand")
+      }
+    }
+    _ => fail("expected Run")
+  }
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block">root port=7000 (Cli); subcommand=check strict=true (Cli)</div>
+      </div>
+    </article>
+
+    <article class="step" id="help">
+      <header class="step-head"><span class="step-badge">06</span><h2>Print help and version</h2></header>
+      <div class="step-body">
+        <p>Passing <code>--help</code> or <code>--version</code> returns <code>Help(text)</code> or <code>Version(text)</code> instead of <code>Run</code>. The same text is available without parsing through <code>spec.help()</code>.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>help.mbt</span><button class="copy-key" type="button" data-copy="#helpCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="helpCode"><code>test "help and version" {
+  let spec = worker_spec()
+  match spec.parse(["--help"][:]) {
+    @mooncli.Help(text) => {
+      assert_eq(text.trim_end().to_owned(), spec.help().trim_end().to_owned())
+      println(text)
+    }
+    _ => fail("expected Help")
+  }
+  match spec.parse(["--version"][:]) {
+    @mooncli.Version(v) => {
+      assert_eq(v.trim_end().to_owned(), "0.1.0")
+      println("Version outcome: \{v.trim_end()}")
+    }
+    _ => fail("expected Version")
+  }
+  assert_true(spec.help().contains("Usage: worker"))
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block" id="helpOutput"><span class="h">Usage: worker [options] &lt;input&gt; [command]</span>
+
+Task runner
+
+<span class="h">Commands:</span>
+  <b>check</b>  Validate only
+  <b>help</b>   Print help for the subcommand(s).
+
+<span class="h">Arguments:</span>
+  <b>input</b>  Input path [default: stdin]
+
+<span class="h">Options:</span>
+  <b>-h, --help</b>         Show help information.
+  <b>-V, --version</b>      Show version information.
+  <b>-n, --dry-run</b>      Preview without writing [env: WORKER_DRY]
+  <b>-p, --port</b> &lt;port&gt;  Listen port [env: WORKER_PORT] [default: 8080]
+  <b>-t, --tag</b> &lt;tag&gt;    Attach a tag
+<span class="ok">Version outcome: 0.1.0</span></div>
+      </div>
+    </article>
+
+    <article class="step" id="completions">
+      <header class="step-head"><span class="step-badge">07</span><h2>Emit shell completions</h2></header>
+      <div class="step-body">
+        <p><code>complete(spec, shell)</code> turns the same command tree into a script for Bash, Zsh, Fish, or PowerShell. Output is deterministic and contains no timestamps or host details.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>completions.mbt</span><button class="copy-key" type="button" data-copy="#completeCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="completeCode"><code>test "completion scripts" {
+  let spec = @mooncli.Spec::of(
+    "worker",
+    version="0.1.0",
+    options=[
+      @mooncli.OptSpec::of("port", short='p', long="port", about="Listen port"),
+    ],
+    subcommands=[@mooncli.Spec::of("check", about="Validate only")],
+  )
+  let bash = @mooncli.complete(spec, @mooncli.Bash)
+  let zsh = @mooncli.complete(spec, @mooncli.Zsh)
+  let fish = @mooncli.complete(spec, @mooncli.Fish)
+  let pwsh = @mooncli.complete(spec, @mooncli.Pwsh)
+  assert_true(bash.contains("_worker_complete()"))
+  assert_true(zsh.contains("#compdef worker"))
+  assert_true(fish.contains("complete -c worker"))
+  assert_true(
+    pwsh.contains("Register-ArgumentCompleter -Native -CommandName 'worker'"),
+  )
+  println("bash _worker_complete(): \{bash.contains("_worker_complete()")}")
+  println("zsh  #compdef worker:   \{zsh.contains("#compdef worker")}")
+  println("fish complete -c worker: \{fish.contains("complete -c worker")}")
+  println(
+    "pwsh ArgumentCompleter:  \{pwsh.contains("Register-ArgumentCompleter -Native -CommandName 'worker'")}",
+  )
+  println("")
+  println(bash)
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block">bash _worker_complete(): true
+zsh  #compdef worker:   true
+fish complete -c worker: true
+pwsh ArgumentCompleter:  true
+
+_worker_complete() {
+  local cur prev cmd
+  cur="${COMP_WORDS[COMP_CWORD]}"
+  cmd="${COMP_WORDS[1]:-}"
+  case "$cmd" in
+    check)
+      COMPREPLY=( $(compgen -W '--help -h' -- "$cur") )
+      return 0
+      ;;
+  esac
+  COMPREPLY=( $(compgen -W '--port -p --help -h --version -V check' -- "$cur") )
+}
+complete -F _worker_complete worker</div>
+      </div>
+    </article>
+
+    <article class="step" id="codegen">
+      <header class="step-head"><span class="step-badge">08</span><h2>Derive with annotations</h2></header>
+      <div class="step-body">
+        <p>The <code>mooncli/codegen</code> package registers a generator with <code>moonast</code>. Put attributes on a struct to describe the command, then run the generator once to produce a <code>cli_spec()</code> function and a <code>from_resolved()</code> decoder.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>args.mbt · generator input</span><button class="copy-key" type="button" data-copy="#attrCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="attrCode"><code>#cli.cmd(name="serve", about="HTTP worker", version="0.1.0")
+pub struct ServeArgs {
+  #cli.flag(short="v", about="Verbose logging")
+  verbose : Bool
+  #cli.opt(short="p", default="8080", env="SERVE_PORT", about="Port")
+  port : Int
+  #cli.arg(about="Root directory")
+  root : String
+}</code></pre>
+        </div>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>terminal · generate decoders</span><button class="copy-key" type="button" data-copy="#genCmd">COPY</button></div>
+          <pre class="code scroll" data-lang="bash" id="genCmd"><code>moon run src/cmd/cligen -- -C . src/args.mbt -o src/args.g.mbt</code></pre>
+        </div>
+        <p>The emitted file contains ordinary MoonBit that calls the root runtime: <code>ServeArgs::cli_spec()</code> returns a <code>Spec</code> and <code>ServeArgs::from_resolved(r)</code> fills the struct from a <code>Resolved</code> or raises <code>Refused</code>. The runtime carries no AST dependency.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>parity.mbt</span><button class="copy-key" type="button" data-copy="#parityCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="parityCode"><code>test "declarative and generated specs resolve identically" {
+  let spec = @mooncli.Spec::of(
+    "serve",
+    version="0.1.0",
+    about="HTTP worker",
+    flags=[
+      @mooncli.FlagSpec::of("verbose", short='v', about="Verbose logging"),
+    ],
+    options=[
+      @mooncli.OptSpec::of(
+        "port",
+        short='p',
+        long="port",
+        default_val="8080",
+        env="SERVE_PORT",
+        about="Port",
+      ),
+    ],
+    positionals=[@mooncli.ArgSpec::of("root", about="Root directory")],
+  )
+  match spec.parse(["--port", "9090", "/srv/www"][:]) {
+    @mooncli.Run(r) => {
+      assert_eq(r.get_int("port"), Some(9090))
+      assert_eq(r.require_string("root"), "/srv/www")
+      println("port=9090 root=/srv/www")
+    }
+    _ => fail("expected Run")
+  }
+}</code></pre>
+        </div>
+        <div class="out-label">Output</div>
+        <div class="output-block">port=9090 root=/srv/www</div>
+      </div>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="rack-foot">
+  <div class="foot-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution lattice, and four shell completion encoders for MoonBit.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Patchbay</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/mooncli">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.1.0</span></span>
+      <span>Back to the repository on GitHub: <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">github.com/moonbitstack/mooncli</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

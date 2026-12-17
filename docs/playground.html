@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patchbay — mooncli</title>
+<meta name="description" content="Live mooncli patchbay: type a command, edit the env and config buses, inspect four-layer resolution and structured diagnostics, and preview generated Bash, Zsh, Fish, and PowerShell completion scripts.">
+<meta name="theme-color" content="#ece7db" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23E4572E' d='M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z'/%3E%3Crect x='86' y='91' width='30' height='10' rx='5' fill='%2314747A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var r=document.documentElement,m="system";try{m=sessionStorage.getItem("mooncli-theme")||"system"}catch(e){}var d=false;if(m==="dark")d=true;else if(m==="light")d=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("mooncli-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));d=h<7||h>=19}catch(e){d=matchMedia("(prefers-color-scheme: dark)").matches}}else{d=matchMedia("(prefers-color-scheme: dark)").matches}r.dataset.theme=d?"dark":"light"})();</script>
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/playground.js"></script>
+</head>
+<body>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key" href="./index.html">Home</a>
+      <a class="nav-key" href="./guide.html">Guide</a>
+      <a class="nav-key" href="./api.html">API</a>
+      <a class="nav-key is-current" href="./playground.html" aria-current="page">Patchbay</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/mooncli" aria-label="GitHub repository" title="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="page">
+  <header class="play-intro">
+    <div>
+      <p class="eyebrow">Interactive demonstration</p>
+      <h1>The patchbay.</h1>
+      <p>This console calls a real JavaScript build of mooncli compiled from <code>src/examples/browser/</code> in the site workflow. Type a command, edit the environment and config buses, and watch the winning layer light up. No parser logic runs in the page.</p>
+    </div>
+    <span class="engine-badge" id="engineBadge"><span class="led" aria-hidden="true"></span><span id="engineBadgeText">LOADING ENGINE</span></span>
+  </header>
+  <div class="engine-warning" id="engineWarning" hidden></div>
+
+  <div class="console-grid">
+    <section class="deck face screwed" aria-labelledby="deckTitle">
+      <header class="deck-head">
+        <span class="mod-id">01</span>
+        <h2 id="deckTitle">Command deck</h2>
+        <span class="micro">PATCH IN</span>
+      </header>
+      <div class="deck-body">
+        <div class="input-block">
+          <span class="input-label">Preset commands <span>LOAD A SIGNAL</span></span>
+          <div class="sample-row">
+            <button type="button" class="sample-key" data-cmd="-vv --port 9090 deploy prod -n 5" data-env="MOONCLI_DRY=true" data-config="region=eu-west&#10;port=8080&#10;service=billing&#10;token=demo-token">Deploy</button>
+            <button type="button" class="sample-key" data-cmd="rollback --revision 4 -y" data-env="" data-config="region=eu-west&#10;service=billing&#10;token=demo-token">Rollback</button>
+            <button type="button" class="sample-key" data-cmd="status" data-env="MOONCLI_STATUS_JSON=true" data-config="service=billing&#10;token=demo-token">Status</button>
+            <button type="button" class="sample-key" data-cmd="--help" data-env="" data-config="">Help</button>
+            <button type="button" class="sample-key" data-cmd="--port fast deploy prod" data-env="" data-config="region=eu-west&#10;service=billing&#10;token=demo-token">Bad int</button>
+            <button type="button" class="sample-key" data-cmd="status" data-env="" data-config="region=eu-west&#10;service=billing">Missing</button>
+            <button type="button" class="sample-key" data-cmd="--dry-run=maybe" data-env="" data-config="token=demo-token">Bad flag</button>
+          </div>
+        </div>
+
+        <div class="input-block">
+          <label class="input-label" for="cliLine"><b style="color:var(--layer-cli)">CLI</b> <span>argv tokens · quotes allowed</span></label>
+          <div class="cmd-shell">
+            <span class="cmd-prompt" aria-hidden="true">$ mooncli</span>
+            <input id="cliLine" type="text" value="-vv --port 9090 deploy prod -n 5" autocomplete="off" spellcheck="false" aria-label="Command line arguments for mooncli">
+          </div>
+        </div>
+
+        <div class="bus-grid">
+          <div class="bus-field" data-bus="env">
+            <label class="input-label" for="envText"><b>ENV</b> <span>KEY=VALUE PER LINE</span></label>
+            <textarea id="envText" spellcheck="false" autocomplete="off" aria-label="Environment variables, one KEY=VALUE per line">MOONCLI_DRY=true</textarea>
+          </div>
+          <div class="bus-field" data-bus="config">
+            <label class="input-label" for="configText"><b>CONFIG</b> <span>KEY=VALUE PER LINE</span></label>
+            <textarea id="configText" spellcheck="false" autocomplete="off" aria-label="Config records, one KEY=VALUE per line">region=eu-west
+port=8080
+service=billing
+token=demo-token</textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck face screwed" aria-labelledby="monitorTitle">
+      <header class="deck-head">
+        <span class="mod-id">02</span>
+        <h2 id="monitorTitle">Layer monitor</h2>
+        <span class="micro">PATCH OUT</span>
+      </header>
+      <div class="deck-body">
+        <svg class="bus-svg" viewBox="0 0 420 92" role="img" aria-label="Layer bus cables feeding the resolved output">
+          <title>Four layer cables feeding the resolved output</title>
+          <path class="bus-cable c-preset" data-layer="preset" d="M22 14 C150 14 220 46 392 46"/>
+          <path class="bus-cable c-config" data-layer="config" d="M22 36 C150 36 240 46 392 46"/>
+          <path class="bus-cable c-env" data-layer="env" d="M22 58 C150 58 240 46 392 46"/>
+          <path class="bus-cable c-cli" data-layer="cli" d="M22 80 C160 80 220 46 392 46"/>
+          <circle class="bus-jack" cx="16" cy="14" r="6"/>
+          <circle class="bus-jack" cx="16" cy="36" r="6"/>
+          <circle class="bus-jack" cx="16" cy="58" r="6"/>
+          <circle class="bus-jack" cx="16" cy="80" r="6"/>
+          <circle class="bus-out" cx="398" cy="46" r="8"/>
+        </svg>
+        <div class="layer-strip" aria-label="Active layer key counts">
+          <div class="layer-slot" data-layer="cli"><i></i><b>Cli</b><span>argv</span><small>idle</small></div>
+          <div class="layer-slot" data-layer="env"><i></i><b>Env</b><span>environment</span><small>idle</small></div>
+          <div class="layer-slot" data-layer="config"><i></i><b>Config</b><span>record</span><small>idle</small></div>
+          <div class="layer-slot" data-layer="preset"><i></i><b>Preset</b><span>defaults</span><small>idle</small></div>
+        </div>
+
+        <div class="input-block">
+          <span class="input-label">Resolved values <span>WINNING LAYER PER KEY</span></span>
+          <div class="resolved-list" id="resolvedList">
+            <div class="res-row"><span class="res-key">Waiting for the engine</span><span class="res-val">—</span><span class="layer-chip is-none">IDLE</span></div>
+          </div>
+        </div>
+
+        <div class="screen diag-screen">
+          <div class="diag-status" id="diagStatus" data-kind="run"><span class="led" aria-hidden="true"></span><span id="diagTitle">STANDBY</span></div>
+          <div class="diag-body" id="diagBody"></div>
+          <div class="diag-body" id="errorBody" hidden></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="deck completion-panel face screwed" id="completions" aria-labelledby="completionsTitle">
+    <header class="deck-head">
+      <span class="mod-id">03</span>
+      <h2 id="completionsTitle">Shell completion encoders</h2>
+      <span class="micro">@MOONCLI.COMPLETE</span>
+    </header>
+    <div class="shell-tabs" role="tablist" aria-label="Completion shell">
+      <button type="button" class="shell-tab" role="tab" data-shell="bash" aria-selected="true">Bash</button>
+      <button type="button" class="shell-tab" role="tab" data-shell="zsh" aria-selected="false">Zsh</button>
+      <button type="button" class="shell-tab" role="tab" data-shell="fish" aria-selected="false">Fish</button>
+      <button type="button" class="shell-tab" role="tab" data-shell="pwsh" aria-selected="false">Pwsh</button>
+    </div>
+    <div class="screen completion-screen">
+      <div class="screen-bar">
+        <span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>generated script</span>
+        <span class="micro" id="completionMeta">bash · waiting</span>
+        <button class="copy-key" type="button" data-copy="#completionCode">COPY</button>
+      </div>
+      <pre class="code scroll completion-pre" id="completionCode"><code>Loading engine…</code></pre>
+    </div>
+  </section>
+
+  <section class="deck tree-panel face screwed" aria-labelledby="treeTitle">
+    <header class="deck-head">
+      <span class="mod-id">04</span>
+      <h2 id="treeTitle">Command tree</h2>
+      <span class="micro">FROM cli_spec()</span>
+    </header>
+    <div class="tree-wrap">
+      <div class="tree" id="treeRoot" aria-live="polite"></div>
+      <aside class="tree-legend">
+        <h3>Read the wiring</h3>
+        <p>Every chip below is rendered from the <code>Spec</code> the engine returns: syntax, description, environment variable, config key, default, and modifiers.</p>
+        <ul>
+          <li><b>Flags</b> flip booleans or count repeats. Repeated short flags such as <code>-vv</code> increase the count.</li>
+          <li><b>Options</b> take one value, or accumulate with <code>multiple</code>. They merge across Preset, Config, Env, and Cli.</li>
+          <li><b>Positionals</b> fill from left to right and can carry their own env and config keys.</li>
+          <li><b>Subcommands</b> resolve their own layers while the root values stay available.</li>
+        </ul>
+        <div class="tree-key"><span class="micro">LAYERS</span><span>Preset &lt; Config &lt; Env &lt; Cli</span></div>
+        <div class="tree-key"><span class="micro">ENGINE</span><span>cli_spec · cli_parse · cli_completions</span></div>
+        <div class="tree-key"><span class="micro">BUILD</span><span><code>moon build --target js --release src/examples/browser</code></span></div>
+      </aside>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="rack-foot">
+  <div class="foot-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution lattice, and four shell completion encoders for MoonBit.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Patchbay</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/mooncli">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.1.0</span></span>
+      <span>Back to the repository on GitHub: <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">github.com/moonbitstack/mooncli</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

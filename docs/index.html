@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mooncli — patch every flag to its source</title>
+<meta name="description" content="mooncli is a zero-I/O command-line framework for MoonBit: declarative specs, a strict four-layer resolution lattice, shell completions, and annotation-driven code generation.">
+<meta name="theme-color" content="#ece7db" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23E4572E' d='M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z'/%3E%3Crect x='86' y='91' width='30' height='10' rx='5' fill='%2314747A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var r=document.documentElement,m="system";try{m=sessionStorage.getItem("mooncli-theme")||"system"}catch(e){}var d=false;if(m==="dark")d=true;else if(m==="light")d=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("mooncli-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));d=h<7||h>=19}catch(e){d=matchMedia("(prefers-color-scheme: dark)").matches}}else{d=matchMedia("(prefers-color-scheme: dark)").matches}r.dataset.theme=d?"dark":"light"})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key is-current" href="./index.html" aria-current="page">Home</a>
+      <a class="nav-key" href="./guide.html">Guide</a>
+      <a class="nav-key" href="./api.html">API</a>
+      <a class="nav-key" href="./playground.html">Patchbay</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/mooncli" aria-label="GitHub repository" title="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="page">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">MoonBit CLI framework · zero I/O</p>
+      <h1 class="hero-title">
+        <span class="line">Patch</span>
+        <span class="line accent">every</span>
+        <span class="line outline">flag.</span>
+      </h1>
+      <p class="hero-lede">One declarative <strong>Spec</strong> resolves command-line arguments, environment variables, config records, and presets through a strict lattice. Help text, typed values, structured diagnostics, and completion scripts for four shells all come from the same wiring.</p>
+      <div class="btn-row hero-actions">
+        <a class="btn btn-primary" href="./playground.html">Open the patchbay</a>
+        <a class="btn btn-quiet" href="./guide.html">Read the guide</a>
+      </div>
+      <div class="install-strip">
+        <span class="install-cmd">moon add moonbitstack/mooncli</span>
+        <a class="micro" href="https://mooncakes.io/docs/moonbitstack/mooncli">mooncakes package</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="hero-svg" viewBox="0 0 460 500" role="img" aria-label="Four layer jacks patched into one resolved output jack">
+        <title>Preset, Config, Env and Cli jacks patched into a single Resolved output</title>
+        <rect class="plate" x="8" y="8" width="444" height="484" rx="5"/>
+        <rect class="plate-inner" x="16" y="16" width="428" height="468" rx="3"/>
+        <circle class="screw" cx="32" cy="32" r="5.5"/>
+        <line class="slit" x1="29" y1="32" x2="35" y2="32"/>
+        <circle class="screw" cx="428" cy="32" r="5.5"/>
+        <line class="slit" x1="425" y1="32" x2="431" y2="32"/>
+        <circle class="screw" cx="32" cy="468" r="5.5"/>
+        <line class="slit" x1="29" y1="468" x2="35" y2="468"/>
+        <circle class="screw" cx="428" cy="468" r="5.5"/>
+        <line class="slit" x1="425" y1="468" x2="431" y2="468"/>
+
+        <text class="svg-title" x="48" y="64">Signal arbiter</text>
+        <text class="svg-micro" x="48" y="84">MC-04 · precedence merge · moonknob</text>
+        <circle cx="356" cy="62" r="4" fill="var(--accent)"/>
+        <text class="svg-micro" x="366" y="66">LIVE</text>
+        <line class="divider" x1="44" y1="100" x2="416" y2="100"/>
+
+        <path class="cable c-preset" d="M86 148 C196 148 250 238 352 238"/>
+        <path class="cable c-config" d="M86 218 C192 218 262 238 352 238"/>
+        <path class="cable c-env" d="M86 288 C196 288 262 238 352 238"/>
+        <path class="cable c-cli" d="M86 358 C204 358 250 238 352 238"/>
+        <path class="cable-flow c-preset" d="M86 148 C196 148 250 238 352 238"/>
+        <path class="cable-flow c-config" d="M86 218 C192 218 262 238 352 238" style="animation-delay:-0.8s"/>
+        <path class="cable-flow c-env" d="M86 288 C196 288 262 238 352 238" style="animation-delay:-1.6s"/>
+        <path class="cable-flow c-cli" d="M86 358 C204 358 250 238 352 238" style="animation-delay:-2.3s"/>
+
+        <g>
+          <circle class="jack-outer" cx="86" cy="148" r="20"/>
+          <circle class="jack-inner" cx="86" cy="148" r="10"/>
+          <circle class="dot-preset" cx="86" cy="148" r="3"/>
+          <text class="svg-label" x="126" y="139">Preset</text>
+          <text class="svg-note" x="126" y="124">library defaults</text>
+        </g>
+        <g>
+          <circle class="jack-outer" cx="86" cy="218" r="20"/>
+          <circle class="jack-inner" cx="86" cy="218" r="10"/>
+          <circle class="dot-config" cx="86" cy="218" r="3"/>
+          <text class="svg-label" x="126" y="209">Config</text>
+          <text class="svg-note" x="126" y="194">config record</text>
+        </g>
+        <g>
+          <circle class="jack-outer" cx="86" cy="288" r="20"/>
+          <circle class="jack-inner" cx="86" cy="288" r="10"/>
+          <circle class="dot-env" cx="86" cy="288" r="3"/>
+          <text class="svg-label" x="126" y="279">Env</text>
+          <text class="svg-note" x="126" y="264">environment map</text>
+        </g>
+        <g>
+          <circle class="jack-outer" cx="86" cy="358" r="20"/>
+          <circle class="jack-inner" cx="86" cy="358" r="10"/>
+          <circle class="dot-cli" cx="86" cy="358" r="3"/>
+          <text class="svg-label" x="126" y="349">Cli</text>
+          <text class="svg-note" x="126" y="334">argv tokens</text>
+        </g>
+
+        <circle class="out-ring" cx="380" cy="238" r="27"/>
+        <circle class="out-core" cx="380" cy="238" r="15"/>
+        <circle class="out-led" cx="380" cy="238" r="5"/>
+        <text class="svg-label" x="380" y="293" text-anchor="middle">Resolved</text>
+        <text class="svg-note" x="380" y="309" text-anchor="middle">winning source kept</text>
+
+        <line class="divider" x1="44" y1="422" x2="416" y2="422"/>
+        <text class="svg-micro" x="48" y="446">LATTICE</text>
+        <text x="112" y="446" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;fill:var(--ink-2)">preset &lt; config &lt; env &lt; cli</text>
+        <circle cx="392" cy="443" r="4" fill="var(--layer-cli)"/>
+        <text class="svg-micro" x="402" y="446">OUT</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="strip-line" aria-hidden="true">
+    <span class="strip-jacks"><i></i><i></i><i></i><i></i></span>
+    <span><b>CLI</b> &gt; <b>ENV</b> &gt; <b>CONFIG</b> &gt; <b>PRESET</b></span>
+    <span>ZERO PROCESS OR FILESYSTEM I/O</span>
+    <span class="strip-jacks"><i></i><i></i><i></i><i></i></span>
+  </div>
+</div>
+
+<div class="rail" aria-hidden="true"></div>
+
+<section class="section" id="front-panel">
+  <div class="page">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">Front panel</p>
+        <h2 class="section-title">Built to be wired</h2>
+      </div>
+      <p class="section-sub">Pure functions in, values and diagnostics out. Every public piece works on all four MoonBit targets and never touches the process environment behind your back.</p>
+    </header>
+
+    <div class="bays">
+      <article class="module span-7 face screwed">
+        <header class="mod-head">
+          <span class="mod-id">01</span>
+          <h2>Four layers, one winner</h2>
+          <span class="mod-tag">MOONKNOB.MERGE</span>
+        </header>
+        <div class="mod-body">
+          <p>Flags, options, and positionals can arrive from four sources at once. The highest active layer wins and the result remembers which layer it came from, so an application can explain itself instead of guessing.</p>
+          <div class="ladder" role="img" aria-label="Layer precedence: Cli above Env above Config above Preset">
+            <div class="ladder-row" data-layer="cli">
+              <span class="ladder-jack"></span>
+              <span class="ladder-name">Cli</span>
+              <code>--port 9090 &nbsp;·&nbsp; argv token</code>
+              <em>highest</em>
+            </div>
+            <div class="ladder-row" data-layer="env">
+              <span class="ladder-jack"></span>
+              <span class="ladder-name">Env</span>
+              <code>WORKER_PORT=8500</code>
+              <em>env map</em>
+            </div>
+            <div class="ladder-row" data-layer="config">
+              <span class="ladder-jack"></span>
+              <span class="ladder-name">Config</span>
+              <code>port = 8000</code>
+              <em>record</em>
+            </div>
+            <div class="ladder-row" data-layer="preset">
+              <span class="ladder-jack"></span>
+              <span class="ladder-name">Preset</span>
+              <code>default_val = "8080"</code>
+              <em>baseline</em>
+            </div>
+          </div>
+          <div class="ladder-caption">
+            <span>LOWEST PRIORITY AT THE BOTTOM</span>
+            <span>LAYER_OF("PORT") REPORTS THE WINNER</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module span-5 face screwed">
+        <header class="mod-head">
+          <span class="mod-id">02</span>
+          <h2>Read the meters</h2>
+          <span class="mod-tag">SIGNAL CHECK</span>
+        </header>
+        <div class="mod-body">
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-num" data-src="layers">4</span><span class="stat-label">priority layers</span></div>
+            <div class="stat"><span class="stat-num accent" data-src="shells">4</span><span class="stat-label">shell encoders</span></div>
+            <div class="stat"><span class="stat-num">0</span><span class="stat-label">hidden syscalls</span></div>
+            <div class="stat"><span class="stat-num" data-src="packages">3</span><span class="stat-label">published packages</span></div>
+          </div>
+          <p><strong>Four build targets</strong> stay green on every commit: wasm, wasm-gc, JavaScript, and native. The root runtime carries no compiler dependency; annotation codegen lives in its own package.</p>
+          <div class="targets" aria-label="Supported targets">
+            <span class="target">wasm</span>
+            <span class="target">wasm-gc</span>
+            <span class="target">js</span>
+            <span class="target">native</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="module span-6 face screwed">
+        <header class="mod-head">
+          <span class="mod-id">03</span>
+          <h2>Typed by construction</h2>
+          <span class="mod-tag">RESOLVED GETTERS</span>
+        </header>
+        <div class="mod-body">
+          <p>Values stay as strings until you ask for a type. <code>get_int</code>, <code>get_int64</code>, <code>get_double</code>, and <code>get_bool</code> return structured <code>InvalidValue</code> diagnostics with key, expected type, and the value received.</p>
+          <div class="screen">
+            <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>typed.mbt</span><button class="copy-key" type="button" data-copy="#typedCode">COPY</button></div>
+            <pre class="code scroll" data-lang="mbt" id="typedCode"><code>test "typed value or refusal" {
+  let spec = @mooncli.Spec::of(
+    "worker",
+    options=[@mooncli.OptSpec::of("port", short='p', long="port", default_val="8080")],
+  )
+  match spec.parse(["--port", "fast"][:]) {
+    @mooncli.Run(r) => {
+      try {
+        ignore(r.get_int("port"))
+        fail("expected InvalidValue")
+      } catch {
+        @mooncli.InvalidValue(key="port", expected="Int", got="fast") => ()
+        e => fail("unexpected: \{e}")
+      }
+    }
+    _ => fail("expected Run")
+  }
+}</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="module span-6 face screwed">
+        <header class="mod-head">
+          <span class="mod-id">04</span>
+          <h2>Four shell encoders</h2>
+          <span class="mod-tag">DETERMINISTIC OUTPUT</span>
+        </header>
+        <div class="mod-body">
+          <p>A single <code>complete(spec, shell)</code> call renders the same command tree for each dialect. Scripts are byte-for-byte deterministic, so generated files can be checked into a release pipeline.</p>
+          <div class="shell-bank" aria-label="Completion targets">
+            <div class="shell-key"><i></i>Bash<span>complete -F</span></div>
+            <div class="shell-key"><i></i>Zsh<span>#compdef</span></div>
+            <div class="shell-key"><i></i>Fish<span>complete -c</span></div>
+            <div class="shell-key"><i></i>Pwsh<span>ArgumentCompleter</span></div>
+          </div>
+          <p>Open the <a class="micro" href="./playground.html#completions" style="color:var(--accent-2)">patchbay completion preview</a> to switch shells and inspect the generated scripts live.</p>
+        </div>
+      </article>
+
+      <article class="module span-7 face screwed">
+        <header class="mod-head">
+          <span class="mod-id">05</span>
+          <h2>Derive from annotations</h2>
+          <span class="mod-tag">MOONAST CODEGEN</span>
+        </header>
+        <div class="mod-body">
+          <p>Describe command shape on a struct with <code>#cli.cmd</code>, <code>#cli.flag</code>, <code>#cli.opt</code>, and <code>#cli.arg</code>. The generator emits a <code>cli_spec()</code> builder and a typed <code>from_resolved()</code> decoder that call the very same root runtime.</p>
+          <div class="screen">
+            <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>args.mbt · generator input</span></div>
+            <pre class="code scroll" data-lang="mbt"><code>#cli.cmd(name="serve", about="HTTP worker", version="0.1.0")
+pub struct ServeArgs {
+  #cli.flag(short="v", about="Verbose logging")
+  verbose : Bool
+  #cli.opt(short="p", default="8080", env="SERVE_PORT", about="Port")
+  port : Int
+  #cli.arg(about="Root directory")
+  root : String
+}</code></pre>
+          </div>
+          <p class="micro">Output: ServeArgs::cli_spec() and ServeArgs::from_resolved(r) — both compile against mooncli without reflection.</p>
+        </div>
+      </article>
+
+      <article class="module span-5 face screwed">
+        <header class="mod-head">
+          <span class="mod-id">06</span>
+          <h2>Zero I/O core</h2>
+          <span class="mod-tag">PURE SIGNAL PATH</span>
+        </header>
+        <div class="mod-body">
+          <p>Nothing reads the process environment, filesystem, or terminal inside the library. Pass argv, an env map, and a config map; receive an outcome.</p>
+          <div class="flow" aria-label="Signal path from argv, env and config through Spec.parse to Run, Help, Version or Refused">
+            <div class="flow-box"><b>Input</b>argv[:]<br>env map<br>config map</div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-box"><b>Spec.parse</b>resolve layers<br>merge with moonknob<br>typed accessors</div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-box"><b>Outcome</b>Run(r)<br>Help(text)<br>Version(text)</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="rail" aria-hidden="true"></div>
+
+<section class="section" id="assembly">
+  <div class="page assembly">
+    <div>
+      <p class="eyebrow">Assembly</p>
+      <h2 class="section-title">Three moves to a CLI</h2>
+      <p class="section-sub" style="margin-top:14px">Add the package, declare one command node, and read the resolved value. The same example from the README lives on this page as an executable test.</p>
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-no">01</span>
+          <div><h3>Add the module</h3><p>Run <code>moon add moonbitstack/mooncli</code> and import <code>moonbitstack/mooncli</code> in <code>moon.pkg</code>.</p></div>
+        </div>
+        <div class="step-item">
+          <span class="step-no">02</span>
+          <div><h3>Declare the spec</h3><p>List flags, options, positionals, and subcommands. Defaults, env names, and config keys live in the same declaration.</p></div>
+        </div>
+        <div class="step-item">
+          <span class="step-no">03</span>
+          <div><h3>Parse and read</h3><p>Call <code>spec.parse(argv, env=..., config=...)</code> and match the outcome. Ask for typed values only when you need them.</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="screen">
+        <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>tour.mbt</span><button class="copy-key" type="button" data-copy="#homeSample">COPY</button></div>
+        <pre class="code scroll" data-lang="mbt" id="homeSample"><code>test "readme tour" {
+  let spec = @mooncli.Spec::of(
+    "worker",
+    version="0.1.0",
+    about="Task runner",
+    flags=[@mooncli.FlagSpec::of("dry_run", long="dry-run", env="WORKER_DRY")],
+    options=[@mooncli.OptSpec::of("port", short='p', long="port", env="WORKER_PORT", default_val="8080")],
+  )
+  match spec.parse(["--port", "9090"][:], config={ "port": "8000" }, env={ "WORKER_PORT": "8500" }) {
+    @mooncli.Run(r) => {
+      assert_eq(r.get_int("port"), Some(9090))
+      assert_eq(r.layer_of("port"), Some(@mooncli.Cli))
+    }
+    @mooncli.Help(_) | @mooncli.Version(_) => fail("expected Run")
+  }
+}</code></pre>
+      </div>
+      <div class="out-label">Observed result</div>
+      <div class="output-block">get_int("port")      → <span class="ok">Some(9090)</span>
+layer_of("port")     → <span class="ok">Cli</span>
+config { "port": "8000" } and env { "WORKER_PORT": "8500" } were present
+and still lost to the explicit command-line option.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="page">
+    <div class="callout">
+      <div>
+        <p class="eyebrow">Live demonstration</p>
+        <h2>Turn the knobs yourself</h2>
+        <p>The patchbay page runs a real JavaScript build of this library compiled from <code>src/examples/browser/</code>. Type a command, edit the environment and config buses, watch the winning layer light up, and flip between four generated completion scripts.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./playground.html">Enter the patchbay</a>
+        <a class="btn btn-quiet" href="./api.html">API reference</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rack-foot">
+  <div class="foot-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution lattice, and four shell completion encoders for MoonBit.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Patchbay</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/mooncli">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.1.0</span></span>
+      <span>Back to the repository on GitHub: <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">github.com/moonbitstack/mooncli</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

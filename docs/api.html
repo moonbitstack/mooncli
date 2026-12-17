@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — mooncli</title>
+<meta name="description" content="Every public type, function, method, value and impl in mooncli, generated from the package interfaces and source doc comments.">
+<meta name="theme-color" content="#ece7db" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23E4572E' d='M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z'/%3E%3Crect x='86' y='91' width='30' height='10' rx='5' fill='%2314747A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var r=document.documentElement,m="system";try{m=sessionStorage.getItem("mooncli-theme")||"system"}catch(e){}var d=false;if(m==="dark")d=true;else if(m==="light")d=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("mooncli-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));d=h<7||h>=19}catch(e){d=matchMedia("(prefers-color-scheme: dark)").matches}}else{d=matchMedia("(prefers-color-scheme: dark)").matches}r.dataset.theme=d?"dark":"light"})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key" href="./index.html">Home</a>
+      <a class="nav-key" href="./guide.html">Guide</a>
+      <a class="nav-key is-current" href="./api.html" aria-current="page">API</a>
+      <a class="nav-key" href="./playground.html">Patchbay</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/mooncli" aria-label="GitHub repository" title="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="page api-layout">
+  <aside class="api-side" aria-label="API navigation">
+    <div class="side-filter">
+      <label class="micro" for="apiFilter">FILTER ITEMS</label>
+      <input class="field" id="apiFilter" type="search" placeholder="Filter by name…" autocomplete="off" spellcheck="false">
+      <span class="micro"><span id="apiCount" data-total="33">33</span> items</span>
+    </div>
+    <nav aria-label="Packages">
+      <a class="pkg-link" href="#moonbitstack-mooncli-cmd-cligen">mooncli/cmd/cligen<span>0</span></a>
+<a class="pkg-link" href="#moonbitstack-mooncli-codegen">mooncli/codegen<span>3</span></a>
+<div class="side-group"><span class="micro">mooncli/codegen</span><a href="#moonbitstack-mooncli-codegen-cligenerator">CliGenerator</a><a href="#moonbitstack-mooncli-codegen-cligenerator-new">CliGenerator::new</a><a href="#moonbitstack-mooncli-codegen-gen-generator-for-cligenerator">impl @gen.Generator for CliGenerator</a></div>
+<a class="pkg-link" href="#moonbitstack-mooncli">mooncli<span>30</span></a>
+<div class="side-group"><span class="micro">mooncli</span><a href="#moonbitstack-mooncli-complete">complete</a><a href="#moonbitstack-mooncli-refused">Refused</a><a href="#moonbitstack-mooncli-show-for-refused">impl Show for Refused</a><a href="#moonbitstack-mooncli-argspec">ArgSpec</a><a href="#moonbitstack-mooncli-argspec-of">ArgSpec::of</a><a href="#moonbitstack-mooncli-flagspec">FlagSpec</a><a href="#moonbitstack-mooncli-flagspec-of">FlagSpec::of</a><a href="#moonbitstack-mooncli-layer">Layer</a><a href="#moonbitstack-mooncli-show-for-layer">impl Show for Layer</a><a href="#moonbitstack-mooncli-optspec">OptSpec</a><a href="#moonbitstack-mooncli-optspec-of">OptSpec::of</a><a href="#moonbitstack-mooncli-outcome">Outcome</a><a href="#moonbitstack-mooncli-resolved">Resolved</a><a href="#moonbitstack-mooncli-resolved-count">Resolved::count</a><a href="#moonbitstack-mooncli-resolved-flag">Resolved::flag</a><a href="#moonbitstack-mooncli-resolved-get-bool">Resolved::get_bool</a><a href="#moonbitstack-mooncli-resolved-get-double">Resolved::get_double</a><a href="#moonbitstack-mooncli-resolved-get-int">Resolved::get_int</a><a href="#moonbitstack-mooncli-resolved-get-int64">Resolved::get_int64</a><a href="#moonbitstack-mooncli-resolved-get-string">Resolved::get_string</a><a href="#moonbitstack-mooncli-resolved-get-strings">Resolved::get_strings</a><a href="#moonbitstack-mooncli-resolved-layer-of">Resolved::layer_of</a><a href="#moonbitstack-mooncli-resolved-require-string">Resolved::require_string</a><a href="#moonbitstack-mooncli-resolved-subcommand">Resolved::subcommand</a><a href="#moonbitstack-mooncli-shell">Shell</a><a href="#moonbitstack-mooncli-show-for-shell">impl Show for Shell</a><a href="#moonbitstack-mooncli-spec">Spec</a><a href="#moonbitstack-mooncli-spec-help">Spec::help</a><a href="#moonbitstack-mooncli-spec-of">Spec::of</a><a href="#moonbitstack-mooncli-spec-parse">Spec::parse</a></div>
+
+    </nav>
+  </aside>
+
+  <div class="api-main">
+    <header class="api-mast">
+      <p class="eyebrow">Reference · generated</p>
+      <h1>Every name,<br>on the panel.</h1>
+      <p>This page is generated from each package's <code>pkg.generated.mbti</code> and the <code>///</code> comments above the declarations. Every public type, function, method, value, error, and impl emitted by the compiler appears below.</p>
+      <div class="api-meta-row">
+        <span class="meta-chip">version <b data-src="version">0.1.0</b></span>
+        <span class="meta-chip"><b>3</b> packages</span>
+        <span class="meta-chip"><b>33</b> public items</span>
+        <span class="meta-chip"><b>6</b> structs · <b>3</b> enums · <b>1</b> errors · <b>19</b> functions · <b>4</b> impls</span>
+      </div>
+    </header>
+
+    <section class="api-package" id="moonbitstack-mooncli-cmd-cligen">
+<header class="pkg-head"><span class="pkg-index">01</span><h2>moonbitstack/mooncli/cmd/cligen</h2><span class="pkg-source">0 items</span></header>
+<p>Generator binary producing CLI specs and decoders from <code>#cli</code> attributes.</p>
+<div class="api-list"><p class="api-empty">Executable package with no published declarations.</p></div>
+</section>
+<section class="api-package" id="moonbitstack-mooncli-codegen">
+<header class="pkg-head"><span class="pkg-index">02</span><h2>moonbitstack/mooncli/codegen</h2><span class="pkg-source">3 items</span></header>
+<p>Code generator translating <code>#cli.cmd</code>, <code>#cli.flag</code>, <code>#cli.opt</code>, and <code>#cli.arg</code> struct attributes into typed <code>@mooncli.Spec</code> and <code>Resolved</code> decoders using <code>moonast</code>.</p>
+<div class="api-section-label">Types and methods</div>
+<div class="api-list">
+<article class="api-item" id="moonbitstack-mooncli-codegen-cligenerator" data-search="moonbitstack/mooncli/codegen CliGenerator pub(all) struct CliGenerator {
+} Generator translating `#cli.cmd`, `#cli.flag`, `#cli.opt`, and `#cli.arg`
+struct annotations into strongly typed `@mooncli.Spec` builders and `Resolved` decoders."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-codegen-cligenerator</span></div><pre class="api-sig scroll"><code>pub(all) struct CliGenerator {
+}</code></pre><div class="api-doc"><p>Generator translating <code>#cli.cmd</code>, <code>#cli.flag</code>, <code>#cli.opt</code>, and <code>#cli.arg</code> struct annotations into strongly typed <code>@mooncli.Spec</code> builders and <code>Resolved</code> decoders.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-codegen-cligenerator-new" data-search="moonbitstack/mooncli/codegen CliGenerator::new pub fn CliGenerator::new() -&gt; Self Construct a generator for `#cli.cmd`, `#cli.flag`, `#cli.opt`, and `#cli.arg`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-codegen-cligenerator-new</span></div><pre class="api-sig scroll"><code>pub fn CliGenerator::new() -&gt; Self</code></pre><div class="api-doc"><p>Construct a generator for <code>#cli.cmd</code>, <code>#cli.flag</code>, <code>#cli.opt</code>, and <code>#cli.arg</code>.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-codegen-gen-generator-for-cligenerator" data-search="moonbitstack/mooncli/codegen @gen.Generator for CliGenerator pub impl @gen.Generator for CliGenerator Translate annotated structs into `cli_spec()` and `from_resolved()` definitions."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#moonbitstack-mooncli-codegen-gen-generator-for-cligenerator</span></div><pre class="api-sig scroll"><code>pub impl @gen.Generator for CliGenerator</code></pre><div class="api-doc"><p>Translate annotated structs into <code>cli_spec()</code> and <code>from_resolved()</code> definitions.</p></div></article>
+</div>
+</section>
+<section class="api-package" id="moonbitstack-mooncli">
+<header class="pkg-head"><span class="pkg-index">03</span><h2>moonbitstack/mooncli</h2><span class="pkg-source">30 items</span></header>
+<p>Zero-IO command-line interface framework over moonbitlang/core/argparse and 4-layer configuration merging (Preset &lt; Config &lt; Env &lt; Cli) via moonknob, plus deterministic shell completions without compiler AST dependencies.</p>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="moonbitstack-mooncli-complete" data-search="moonbitstack/mooncli complete pub fn complete(Spec, Shell) -&gt; String Generate a deterministic completion script for `spec` targeting `shell`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-complete</span></div><pre class="api-sig scroll"><code>pub fn complete(Spec, Shell) -&gt; String</code></pre><div class="api-doc"><p>Generate a deterministic completion script for <code>spec</code> targeting <code>shell</code>.</p></div></article>
+</div>
+<div class="api-section-label">Errors</div>
+<div class="api-list">
+<article class="api-item" id="moonbitstack-mooncli-refused" data-search="moonbitstack/mooncli Refused pub(all) suberror Refused {
+  ParseFailed(String)
+  InvalidValue(key~ : String, expected~ : String, got~ : String)
+  MissingRequired(String)
+} Why CLI specification compilation, parsing, or value conversion was refused."><div class="api-item-head"><span class="api-kind k-err">error</span><span class="api-anchor">#moonbitstack-mooncli-refused</span></div><pre class="api-sig scroll"><code>pub(all) suberror Refused {
+  ParseFailed(String)
+  InvalidValue(key~ : String, expected~ : String, got~ : String)
+  MissingRequired(String)
+}</code></pre><div class="api-doc"><p>Why CLI specification compilation, parsing, or value conversion was refused.</p><div class="api-members"><div class="api-member"><code>ParseFailed (String)</code><span>Underlying argument parser rejected flags, options, or arity.</span></div><div class="api-member"><code>InvalidValue (key~ : String, expected~ : String, got~ : String)</code><span>String value failed typed conversion for <code>key</code>.</span></div><div class="api-member"><code>MissingRequired (String)</code><span>Required option or positional was absent across all layers.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-show-for-refused" data-search="moonbitstack/mooncli Show for Refused pub impl Show for Refused Render a refusal variant for diagnostics."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#moonbitstack-mooncli-show-for-refused</span></div><pre class="api-sig scroll"><code>pub impl Show for Refused</code></pre><div class="api-doc"><p>Render a refusal variant for diagnostics.</p></div></article>
+</div>
+<div class="api-section-label">Types and methods</div>
+<div class="api-list">
+<article class="api-item" id="moonbitstack-mooncli-argspec" data-search="moonbitstack/mooncli ArgSpec pub(all) struct ArgSpec {
+  name : String
+  about : String
+  env : String?
+  config_key : String?
+  default_val : String?
+  required : Bool
+  multiple : Bool
+} Positional argument definition."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-argspec</span></div><pre class="api-sig scroll"><code>pub(all) struct ArgSpec {
+  name : String
+  about : String
+  env : String?
+  config_key : String?
+  default_val : String?
+  required : Bool
+  multiple : Bool
+}</code></pre><div class="api-doc"><p>Positional argument definition.</p><div class="api-members"><div class="api-member"><code>name String</code><span>Key returned by <code>Resolved::get_string</code> and its typed siblings.</span></div><div class="api-member"><code>about String</code><span>One-line description shown in help text.</span></div><div class="api-member"><code>env String?</code><span>Environment variable read for the positional value.</span></div><div class="api-member"><code>config_key String?</code><span>Config map key; defaults to <code>name</code> when omitted.</span></div><div class="api-member"><code>default_val String?</code><span>Preset string used when argv and other layers are absent.</span></div><div class="api-member"><code>required Bool</code><span>Reject an invocation that omits this positional.</span></div><div class="api-member"><code>multiple Bool</code><span>Consume one or more values into <code>Resolved::get_strings</code>.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-argspec-of" data-search="moonbitstack/mooncli ArgSpec::of pub fn ArgSpec::of(String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool) -&gt; Self Construct a positional argument specification."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-argspec-of</span></div><pre class="api-sig scroll"><code>pub fn ArgSpec::of(String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool) -&gt; Self</code></pre><div class="api-doc"><p>Construct a positional argument specification.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-flagspec" data-search="moonbitstack/mooncli FlagSpec pub(all) struct FlagSpec {
+  name : String
+  short : Char?
+  long : String?
+  about : String
+  env : String?
+  config_key : String?
+  default_val : Bool
+  count : Bool
+  global : Bool
+} Boolean or counted switch flag definition."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-flagspec</span></div><pre class="api-sig scroll"><code>pub(all) struct FlagSpec {
+  name : String
+  short : Char?
+  long : String?
+  about : String
+  env : String?
+  config_key : String?
+  default_val : Bool
+  count : Bool
+  global : Bool
+}</code></pre><div class="api-doc"><p>Boolean or counted switch flag definition.</p><div class="api-members"><div class="api-member"><code>name String</code><span>Value key returned by <code>Resolved::flag</code> and <code>Resolved::count</code>.</span></div><div class="api-member"><code>short Char?</code><span>Single-character alias, e.g. <code>-v</code>.</span></div><div class="api-member"><code>long String?</code><span>Long name without leading dashes, e.g. <code>verbose</code>.</span></div><div class="api-member"><code>about String</code><span>One-line description shown in help text and completions.</span></div><div class="api-member"><code>env String?</code><span>Environment variable read when the flag is absent from argv and config.</span></div><div class="api-member"><code>config_key String?</code><span>Config map key; defaults to <code>name</code> when omitted.</span></div><div class="api-member"><code>default_val Bool</code><span>Boolean value used when no layer supplies the flag.</span></div><div class="api-member"><code>count Bool</code><span>When true, repeated occurrences accumulate in <code>Resolved::count</code>.</span></div><div class="api-member"><code>global Bool</code><span>When true, the flag is accepted by nested subcommands too.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-flagspec-of" data-search="moonbitstack/mooncli FlagSpec::of pub fn FlagSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : Bool, count? : Bool, global? : Bool) -&gt; Self Construct a boolean flag specification; set `count=true` for repeatable flags."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-flagspec-of</span></div><pre class="api-sig scroll"><code>pub fn FlagSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : Bool, count? : Bool, global? : Bool) -&gt; Self</code></pre><div class="api-doc"><p>Construct a boolean flag specification; set <code>count=true</code> for repeatable flags.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-layer" data-search="moonbitstack/mooncli Layer pub(all) enum Layer {
+  Preset
+  Config
+  Env
+  Cli
+} Precedence layer that supplied the resolved value (`Preset &lt; Config &lt; Env &lt; Cli`)."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#moonbitstack-mooncli-layer</span></div><pre class="api-sig scroll"><code>pub(all) enum Layer {
+  Preset
+  Config
+  Env
+  Cli
+}</code></pre><div class="api-doc"><p>Precedence layer that supplied the resolved value (<code>Preset &lt; Config &lt; Env &lt; Cli</code>).</p><div class="api-members"><div class="api-member"><code>Preset</code><span>Fallback value declared on the <code>Spec</code>.</span></div><div class="api-member"><code>Config</code><span>Value from the config map.</span></div><div class="api-member"><code>Env</code><span>Value from the environment map.</span></div><div class="api-member"><code>Cli</code><span>Value from argv; highest priority.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-show-for-layer" data-search="moonbitstack/mooncli Show for Layer pub impl Show for Layer Format a layer name (`Preset`, `Config`, `Env`, or `Cli`)."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#moonbitstack-mooncli-show-for-layer</span></div><pre class="api-sig scroll"><code>pub impl Show for Layer</code></pre><div class="api-doc"><p>Format a layer name (<code>Preset</code>, <code>Config</code>, <code>Env</code>, or <code>Cli</code>).</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-optspec" data-search="moonbitstack/mooncli OptSpec pub(all) struct OptSpec {
+  name : String
+  short : Char?
+  long : String?
+  about : String
+  env : String?
+  config_key : String?
+  default_val : String?
+  required : Bool
+  multiple : Bool
+  global : Bool
+} Key-value CLI option definition supporting Preset &lt; Config &lt; Env &lt; Cli resolution."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-optspec</span></div><pre class="api-sig scroll"><code>pub(all) struct OptSpec {
+  name : String
+  short : Char?
+  long : String?
+  about : String
+  env : String?
+  config_key : String?
+  default_val : String?
+  required : Bool
+  multiple : Bool
+  global : Bool
+}</code></pre><div class="api-doc"><p>Key-value CLI option definition supporting Preset &lt; Config &lt; Env &lt; Cli resolution.</p><div class="api-members"><div class="api-member"><code>name String</code><span>Value key returned by <code>Resolved::get_string</code> and its typed siblings.</span></div><div class="api-member"><code>short Char?</code><span>Single-character alias, e.g. <code>-p</code>.</span></div><div class="api-member"><code>long String?</code><span>Long name without leading dashes, e.g. <code>port</code>.</span></div><div class="api-member"><code>about String</code><span>One-line description shown in help text and completions.</span></div><div class="api-member"><code>env String?</code><span>Environment variable read for the option value.</span></div><div class="api-member"><code>config_key String?</code><span>Config map key; defaults to <code>name</code> when omitted.</span></div><div class="api-member"><code>default_val String?</code><span>Preset string used when no higher layer supplies a value.</span></div><div class="api-member"><code>required Bool</code><span>Raise <code>MissingRequired</code> when no layer supplies a value.</span></div><div class="api-member"><code>multiple Bool</code><span>Accumulate repeated occurrences in <code>Resolved::get_strings</code>.</span></div><div class="api-member"><code>global Bool</code><span>Accepted by nested subcommands too.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-optspec-of" data-search="moonbitstack/mooncli OptSpec::of pub fn OptSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool, global? : Bool) -&gt; Self Construct an option specification that takes values from any layer."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-optspec-of</span></div><pre class="api-sig scroll"><code>pub fn OptSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool, global? : Bool) -&gt; Self</code></pre><div class="api-doc"><p>Construct an option specification that takes values from any layer.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-outcome" data-search="moonbitstack/mooncli Outcome pub(all) enum Outcome {
+  Run(Resolved)
+  Help(String)
+  Version(String)
+} Result of parsing CLI arguments without performing I/O."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#moonbitstack-mooncli-outcome</span></div><pre class="api-sig scroll"><code>pub(all) enum Outcome {
+  Run(Resolved)
+  Help(String)
+  Version(String)
+}</code></pre><div class="api-doc"><p>Result of parsing CLI arguments without performing I/O.</p><div class="api-members"><div class="api-member"><code>Run (Resolved)</code><span>Parsing succeeded; values are ready to read.</span></div><div class="api-member"><code>Help (String)</code><span>Help was requested; carries rendered help text.</span></div><div class="api-member"><code>Version (String)</code><span>Version was requested; carries rendered version text.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved" data-search="moonbitstack/mooncli Resolved pub struct Resolved {
+  // private fields
+} Resolved value map tracking each key&#x27;s winning layer (`Preset &lt; Config &lt; Env &lt; Cli`)."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-resolved</span></div><pre class="api-sig scroll"><code>pub struct Resolved {
+  // private fields
+}</code></pre><div class="api-doc"><p>Resolved value map tracking each key&#x27;s winning layer (<code>Preset &lt; Config &lt; Env &lt; Cli</code>).</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-count" data-search="moonbitstack/mooncli Resolved::count pub fn Resolved::count(Self, String) -&gt; Int32 Lookup an occurrence count for counted flags (such as `-vvv`)."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-count</span></div><pre class="api-sig scroll"><code>pub fn Resolved::count(Self, String) -&gt; Int32</code></pre><div class="api-doc"><p>Lookup an occurrence count for counted flags (such as <code>-vvv</code>).</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-flag" data-search="moonbitstack/mooncli Resolved::flag pub fn Resolved::flag(Self, String) -&gt; Bool Lookup a boolean flag value."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-flag</span></div><pre class="api-sig scroll"><code>pub fn Resolved::flag(Self, String) -&gt; Bool</code></pre><div class="api-doc"><p>Lookup a boolean flag value.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-get-bool" data-search="moonbitstack/mooncli Resolved::get_bool pub fn Resolved::get_bool(Self, String) -&gt; Bool? raise Refused Parse a boolean flag or string option (`true`/`false`/`1`/`0`/`yes`/`no`)."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-bool</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_bool(Self, String) -&gt; Bool? raise Refused</code></pre><div class="api-doc"><p>Parse a boolean flag or string option (<code>true</code>/<code>false</code>/<code>1</code>/<code>0</code>/<code>yes</code>/<code>no</code>).</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-get-double" data-search="moonbitstack/mooncli Resolved::get_double pub fn Resolved::get_double(Self, String) -&gt; Double? raise Refused Parse a floating-point value for `name`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-double</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_double(Self, String) -&gt; Double? raise Refused</code></pre><div class="api-doc"><p>Parse a floating-point value for <code>name</code>.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-get-int" data-search="moonbitstack/mooncli Resolved::get_int pub fn Resolved::get_int(Self, String) -&gt; Int32? raise Refused Parse an integer value for `name`, raising `InvalidValue` on syntax error."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-int</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_int(Self, String) -&gt; Int32? raise Refused</code></pre><div class="api-doc"><p>Parse an integer value for <code>name</code>, raising <code>InvalidValue</code> on syntax error.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-get-int64" data-search="moonbitstack/mooncli Resolved::get_int64 pub fn Resolved::get_int64(Self, String) -&gt; Int64? raise Refused Parse a 64-bit integer value for `name`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-int64</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_int64(Self, String) -&gt; Int64? raise Refused</code></pre><div class="api-doc"><p>Parse a 64-bit integer value for <code>name</code>.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-get-string" data-search="moonbitstack/mooncli Resolved::get_string pub fn Resolved::get_string(Self, String) -&gt; String? Lookup a single string value (last value when appended)."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-string</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_string(Self, String) -&gt; String?</code></pre><div class="api-doc"><p>Lookup a single string value (last value when appended).</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-get-strings" data-search="moonbitstack/mooncli Resolved::get_strings pub fn Resolved::get_strings(Self, String) -&gt; ArrayView[String] Lookup all string values for an appended/multi-arg option or positional."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-strings</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_strings(Self, String) -&gt; ArrayView[String]</code></pre><div class="api-doc"><p>Lookup all string values for an appended/multi-arg option or positional.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-layer-of" data-search="moonbitstack/mooncli Resolved::layer_of pub fn Resolved::layer_of(Self, String) -&gt; Layer? Return the final winning `Layer` for a flag, option, or positional key."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-layer-of</span></div><pre class="api-sig scroll"><code>pub fn Resolved::layer_of(Self, String) -&gt; Layer?</code></pre><div class="api-doc"><p>Return the final winning <code>Layer</code> for a flag, option, or positional key.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-require-string" data-search="moonbitstack/mooncli Resolved::require_string pub fn Resolved::require_string(Self, String) -&gt; String raise Refused Require a string value, raising `MissingRequired` if absent."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-require-string</span></div><pre class="api-sig scroll"><code>pub fn Resolved::require_string(Self, String) -&gt; String raise Refused</code></pre><div class="api-doc"><p>Require a string value, raising <code>MissingRequired</code> if absent.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-resolved-subcommand" data-search="moonbitstack/mooncli Resolved::subcommand pub fn Resolved::subcommand(Self) -&gt; (String, Self)? Matched subcommand name and its nested `Resolved` values, if invoked."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-subcommand</span></div><pre class="api-sig scroll"><code>pub fn Resolved::subcommand(Self) -&gt; (String, Self)?</code></pre><div class="api-doc"><p>Matched subcommand name and its nested <code>Resolved</code> values, if invoked.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-shell" data-search="moonbitstack/mooncli Shell pub(all) enum Shell {
+  Bash
+  Zsh
+  Fish
+  Pwsh
+} Target shell dialect for deterministic completion script generation."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#moonbitstack-mooncli-shell</span></div><pre class="api-sig scroll"><code>pub(all) enum Shell {
+  Bash
+  Zsh
+  Fish
+  Pwsh
+}</code></pre><div class="api-doc"><p>Target shell dialect for deterministic completion script generation.</p><div class="api-members"><div class="api-member"><code>Bash</code><span>GNU Bash completion through <code>complete -F</code>.</span></div><div class="api-member"><code>Zsh</code><span>Zsh completion through a <code>#compdef</code> function using <code>_describe</code>.</span></div><div class="api-member"><code>Fish</code><span>Fish completion through <code>complete -c</code> commands.</span></div><div class="api-member"><code>Pwsh</code><span>Pwsh completion through <code>Register-ArgumentCompleter -Native</code>.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-show-for-shell" data-search="moonbitstack/mooncli Show for Shell pub impl Show for Shell Format a shell name."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#moonbitstack-mooncli-show-for-shell</span></div><pre class="api-sig scroll"><code>pub impl Show for Shell</code></pre><div class="api-doc"><p>Format a shell name.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-spec" data-search="moonbitstack/mooncli Spec pub(all) struct Spec {
+  name : String
+  version : String?
+  about : String
+  flags : Array[FlagSpec]
+  options : Array[OptSpec]
+  positionals : Array[ArgSpec]
+  subcommands : Array[Spec]
+} Declarative CLI command tree convertible to `@argparse.Command` and shell completions."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-spec</span></div><pre class="api-sig scroll"><code>pub(all) struct Spec {
+  name : String
+  version : String?
+  about : String
+  flags : Array[FlagSpec]
+  options : Array[OptSpec]
+  positionals : Array[ArgSpec]
+  subcommands : Array[Spec]
+}</code></pre><div class="api-doc"><p>Declarative CLI command tree convertible to <code>@argparse.Command</code> and shell completions.</p><div class="api-members"><div class="api-member"><code>name String</code><span>Command name shown in usage text and matched as a subcommand.</span></div><div class="api-member"><code>version String?</code><span>Version reported by <code>--version</code>; <code>None</code> hides the flag.</span></div><div class="api-member"><code>about String</code><span>One-line command description shown in help text.</span></div><div class="api-member"><code>flags Array[FlagSpec]</code><span>Boolean or counted switch flags accepted by this command.</span></div><div class="api-member"><code>options Array[OptSpec]</code><span>Value-taking options accepted by this command.</span></div><div class="api-member"><code>positionals Array[ArgSpec]</code><span>Positional arguments consumed in declaration order.</span></div><div class="api-member"><code>subcommands Array[Spec]</code><span>Nested command nodes dispatched by the first free token.</span></div></div></div></article>
+<article class="api-item" id="moonbitstack-mooncli-spec-help" data-search="moonbitstack/mooncli Spec::help pub fn Spec::help(Self) -&gt; String Render generated help text for this command specification."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-spec-help</span></div><pre class="api-sig scroll"><code>pub fn Spec::help(Self) -&gt; String</code></pre><div class="api-doc"><p>Render generated help text for this command specification.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-spec-of" data-search="moonbitstack/mooncli Spec::of pub fn Spec::of(String, version? : String, about? : String, flags? : Array[FlagSpec], options? : Array[OptSpec], positionals? : Array[ArgSpec], subcommands? : Array[Self]) -&gt; Self Construct a `Spec` command node. Omitted arrays default to empty; omit `version` to hide `--version`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-spec-of</span></div><pre class="api-sig scroll"><code>pub fn Spec::of(String, version? : String, about? : String, flags? : Array[FlagSpec], options? : Array[OptSpec], positionals? : Array[ArgSpec], subcommands? : Array[Self]) -&gt; Self</code></pre><div class="api-doc"><p>Construct a <code>Spec</code> command node. Omitted arrays default to empty; omit <code>version</code> to hide <code>--version</code>.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-spec-parse" data-search="moonbitstack/mooncli Spec::parse pub fn Spec::parse(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String]) -&gt; Outcome raise Refused Parse command-line arguments and merge `Preset &lt; Config &lt; Env &lt; Cli` without I/O."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-spec-parse</span></div><pre class="api-sig scroll"><code>pub fn Spec::parse(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String]) -&gt; Outcome raise Refused</code></pre><div class="api-doc"><p>Parse command-line arguments and merge <code>Preset &lt; Config &lt; Env &lt; Cli</code> without I/O.</p></div></article>
+</div>
+</section>
+
+    <p class="api-empty" id="apiEmpty" hidden>No public item matches that filter.</p>
+  </div>
+</div>
+</main>
+
+<footer class="rack-foot">
+  <div class="foot-inner">
+    <a class="brand" href="./index.html" aria-label="mooncli home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+    </a>
+    <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution lattice, and four shell completion encoders for MoonBit.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Patchbay</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/mooncli">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.1.0</span></span>
+      <span>Back to the repository on GitHub: <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">github.com/moonbitstack/mooncli</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

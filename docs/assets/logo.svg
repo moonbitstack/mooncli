@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="mcLogoTitle mcLogoDesc">
+  <title id="mcLogoTitle">mooncli</title>
+  <desc id="mcLogoDesc">A crescent moon whose open curve reads as a terminal prompt, followed by a cursor bar.</desc>
+  <defs>
+    <linearGradient id="mcMoon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6A3D"/>
+      <stop offset="1" stop-color="#F2B441"/>
+    </linearGradient>
+    <linearGradient id="mcBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#12666D"/>
+      <stop offset="1" stop-color="#1FB5A6"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mc-moon { fill: url(#mcMoon); }
+    .mc-bar { fill: url(#mcBar); }
+    @media (prefers-color-scheme: dark) {
+      .mc-moon { fill: #FF8B55; }
+      .mc-bar { fill: #4ADBC9; }
+    }
+  </style>
+  <path class="mc-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/>
+  <rect class="mc-bar" x="86" y="91" width="30" height="10" rx="5"/>
+</svg>
