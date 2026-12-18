@@ -1,5 +1,5 @@
-/* Shared site behaviour: theme control, scrollbar visibility, selection guards,
-   copy keys, API filter, and guide position marker. */
+/* Shared site behaviour: day/night skin control, scrollbar visibility, selection
+   guards, copy keys, API filter, and guide position marker. */
 (function () {
   "use strict";
 
@@ -85,8 +85,8 @@
     root.dataset.themeMode = mode;
     var labels = {
       system: "AUTO",
-      light: "LIGHT",
-      dark: "DARK",
+      light: "DAY",
+      dark: "NIGHT",
       scheduled: "SCHED"
     };
     if (readout) readout.textContent = labels[mode];
@@ -134,7 +134,7 @@
     if (readMode() === "scheduled") {
       var h = hourIn(value);
       var pad = h < 10 ? "0" + h : String(h);
-      tzMsg.textContent = "Local clock " + pad + ":00; light from 07:00 to 19:00.";
+      tzMsg.textContent = "Local clock " + pad + ":00; day skin from 07:00 to 19:00.";
     } else {
       tzMsg.textContent = "";
     }

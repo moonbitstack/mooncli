@@ -5,30 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide — mooncli</title>
 <meta name="description" content="A progressive guide to mooncli: install the module, declare a Spec, resolve four layers, read typed values, handle subcommands, render help and completions, and generate decoders from #cli annotations.">
-<meta name="theme-color" content="#ece7db" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23E4572E' d='M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z'/%3E%3Crect x='86' y='91' width='30' height='10' rx='5' fill='%2314747A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#eaf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050d14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%23ffc93c' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' transform='translate(-10,-8)'/%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%23ff4d5e' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' transform='translate(7,5)'/%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%232d6bff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' transform='translate(-2,7)'/%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%2317140f' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M76 108 H106' fill='none' stroke='%2317140f' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<script>(function(){var r=document.documentElement,m="system";try{m=sessionStorage.getItem("mooncli-theme")||"system"}catch(e){}var d=false;if(m==="dark")d=true;else if(m==="light")d=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("mooncli-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));d=h<7||h>=19}catch(e){d=matchMedia("(prefers-color-scheme: dark)").matches}}else{d=matchMedia("(prefers-color-scheme: dark)").matches}r.dataset.theme=d?"dark":"light"})();</script>
+<script src="assets/theme-boot.js"></script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
-<header class="rack-head">
-  <div class="head-inner">
+<header class="site-head" id="siteHead">
+  <div class="head-shell">
     <a class="brand" href="./index.html" aria-label="mooncli home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
-      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+        <path class="mark-g1" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-10,-8)"/>
+        <path class="mark-g2" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(7,5)"/>
+        <path class="mark-g3" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-2,7)"/>
+        <path class="mark-front" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102"/>
+        <path class="mark-cursor" d="M76 108 H106"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub"><span class="only-day">Manual · eight steps · all targets</span><span class="only-night">Film run · eight frames · zero I/O</span></span></span>
     </a>
-    <nav class="rack-nav" aria-label="Site">
-      <a class="nav-key" href="./index.html">Home</a>
-      <a class="nav-key is-current" href="./guide.html" aria-current="page">Guide</a>
-      <a class="nav-key" href="./api.html">API</a>
-      <a class="nav-key" href="./playground.html">Patchbay</a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-key" href="./index.html"><span class="nav-no">01</span>Home</a>
+      <a class="nav-key is-current" href="./guide.html" aria-current="page"><span class="nav-no">02</span>Guide</a>
+      <a class="nav-key" href="./api.html"><span class="nav-no">03</span>API</a>
+      <a class="nav-key" href="./playground.html"><span class="nav-no">04</span>Patchbay</a>
     </nav>
     <div class="head-tools">
+      <span class="skin-note"><i></i><span class="only-day">DAY · KIT</span><span class="only-night">NIGHT · LIGHT TABLE</span></span>
       <a class="tool-key gh-link" href="https://github.com/moonbitstack/mooncli" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       </a>
@@ -39,14 +46,12 @@
   </div>
   <div class="theme-drawer" id="themeDrawer" hidden>
     <div class="drawer-inner">
-      <div class="drawer-block">
-        <span class="micro">DISPLAY MODE</span>
-        <div class="mode-switch" role="group" aria-label="Display mode">
-          <button type="button" class="mode-key" data-mode="system">AUTO</button>
-          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
-          <button type="button" class="mode-key" data-mode="dark">DARK</button>
-          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
-        </div>
+      <div class="drawer-top"><span class="micro">DISPLAY MODE</span><span class="drawer-skin"><span class="only-day">DAY · MODEL KIT</span><span class="only-night">NIGHT · LIGHT TABLE</span></span></div>
+      <div class="mode-switch" role="group" aria-label="Display mode">
+        <button type="button" class="mode-key" data-mode="system">AUTO</button>
+        <button type="button" class="mode-key" data-mode="light">DAY</button>
+        <button type="button" class="mode-key" data-mode="dark">NIGHT</button>
+        <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
       </div>
       <div class="drawer-block">
         <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
@@ -68,8 +73,8 @@
 
 <main>
 <div class="page guide-layout">
-  <aside class="guide-side" aria-label="Guide contents">
-    <span class="micro">SIGNAL ROUTING</span>
+  <aside class="guide-side panel" aria-label="Guide contents">
+    <div class="guide-side-head"><span class="micro"><span class="only-day">STEP INDEX</span><span class="only-night">TRACE / 8 FRAMES</span></span><span class="side-count">08</span></div>
     <ol>
       <li><a href="#install"><b>01</b> Install</a></li>
       <li><a href="#declare"><b>02</b> Declare a Spec</a></li>
@@ -80,12 +85,13 @@
       <li><a href="#completions"><b>07</b> Completions</a></li>
       <li><a href="#codegen"><b>08</b> Annotations</a></li>
     </ol>
+    <div class="guide-side-foot micro"><span class="only-day">PARTS LIST · ALL TARGETS</span><span class="only-night">4 TARGETS · ZERO I/O</span></div>
   </aside>
 
   <div class="guide-main">
     <header class="guide-intro">
-      <p class="eyebrow">Progressive guide</p>
-      <h1>Wire a CLI<br>in eight steps</h1>
+      <p class="eyebrow"><span class="eyebrow-tag"><span class="only-day">Run</span><span class="only-night">Run</span></span><span class="only-day">Progressive guide · instruction sheet</span><span class="only-night">Progressive guide · film run</span></p>
+      <h1><span class="only-day">Wire a CLI<br>in eight steps.</span><span class="only-night">Wire a CLI<br>in eight frames.</span></h1>
       <p>Every MoonBit block on this page compiles on all four targets and every output panel shows a real result from the same code. Start from the spec, follow a value through the layers, and finish with generated decoders and shell completions.</p>
     </header>
 
@@ -486,14 +492,21 @@ pub struct ServeArgs {
   </div>
 </div>
 </main>
-
-<footer class="rack-foot">
-  <div class="foot-inner">
-    <a class="brand" href="./index.html" aria-label="mooncli home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
-      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
-    </a>
-    <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution lattice, and four shell completion encoders for MoonBit.</p>
+<footer class="site-foot">
+  <div class="foot-shell">
+    <div class="foot-brand">
+      <a class="brand" href="./index.html" aria-label="mooncli home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+          <path class="mark-g1" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-10,-8)"/>
+          <path class="mark-g2" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(7,5)"/>
+          <path class="mark-g3" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-2,7)"/>
+          <path class="mark-front" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102"/>
+          <path class="mark-cursor" d="M76 108 H106"/>
+        </svg>
+        <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+      </a>
+      <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution order, and four shell completion encoders for MoonBit.</p>
+    </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="./index.html">Home</a>
       <a href="./guide.html">Guide</a>

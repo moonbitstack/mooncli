@@ -3,32 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mooncli — patch every flag to its source</title>
-<meta name="description" content="mooncli is a zero-I/O command-line framework for MoonBit: declarative specs, a strict four-layer resolution lattice, shell completions, and annotation-driven code generation.">
-<meta name="theme-color" content="#ece7db" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23E4572E' d='M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z'/%3E%3Crect x='86' y='91' width='30' height='10' rx='5' fill='%2314747A'/%3E%3C/svg%3E">
+<title>mooncli — day and night skins for one CLI scaffold</title>
+<meta name="description" content="mooncli is a zero-I/O command-line framework for MoonBit: declarative specs, a strict four-layer resolution order, typed refusals, four shell completion encoders, and annotation-driven code generation.">
+<meta name="theme-color" content="#eaf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050d14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%23ffc93c' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' transform='translate(-10,-8)'/%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%23ff4d5e' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' transform='translate(7,5)'/%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%232d6bff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' transform='translate(-2,7)'/%3E%3Cpath d='M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102' fill='none' stroke='%2317140f' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M76 108 H106' fill='none' stroke='%2317140f' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<script>(function(){var r=document.documentElement,m="system";try{m=sessionStorage.getItem("mooncli-theme")||"system"}catch(e){}var d=false;if(m==="dark")d=true;else if(m==="light")d=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("mooncli-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));d=h<7||h>=19}catch(e){d=matchMedia("(prefers-color-scheme: dark)").matches}}else{d=matchMedia("(prefers-color-scheme: dark)").matches}r.dataset.theme=d?"dark":"light"})();</script>
+<script src="assets/theme-boot.js"></script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
-<header class="rack-head">
-  <div class="head-inner">
+<header class="site-head" id="siteHead">
+  <div class="head-shell">
     <a class="brand" href="./index.html" aria-label="mooncli home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
-      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+        <path class="mark-g1" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-10,-8)"/>
+        <path class="mark-g2" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(7,5)"/>
+        <path class="mark-g3" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-2,7)"/>
+        <path class="mark-front" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102"/>
+        <path class="mark-cursor" d="M76 108 H106"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub"><span class="only-day">Kit MCLI-04 · snap-fit command parts</span><span class="only-night">Zero-I/O · four sheets · one result</span></span></span>
     </a>
-    <nav class="rack-nav" aria-label="Site">
-      <a class="nav-key is-current" href="./index.html" aria-current="page">Home</a>
-      <a class="nav-key" href="./guide.html">Guide</a>
-      <a class="nav-key" href="./api.html">API</a>
-      <a class="nav-key" href="./playground.html">Patchbay</a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-key is-current" href="./index.html" aria-current="page"><span class="nav-no">01</span>Home</a>
+      <a class="nav-key" href="./guide.html"><span class="nav-no">02</span>Guide</a>
+      <a class="nav-key" href="./api.html"><span class="nav-no">03</span>API</a>
+      <a class="nav-key" href="./playground.html"><span class="nav-no">04</span>Patchbay</a>
     </nav>
     <div class="head-tools">
+      <span class="skin-note"><i></i><span class="only-day">DAY · KIT</span><span class="only-night">NIGHT · LIGHT TABLE</span></span>
       <a class="tool-key gh-link" href="https://github.com/moonbitstack/mooncli" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       </a>
@@ -39,14 +46,12 @@
   </div>
   <div class="theme-drawer" id="themeDrawer" hidden>
     <div class="drawer-inner">
-      <div class="drawer-block">
-        <span class="micro">DISPLAY MODE</span>
-        <div class="mode-switch" role="group" aria-label="Display mode">
-          <button type="button" class="mode-key" data-mode="system">AUTO</button>
-          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
-          <button type="button" class="mode-key" data-mode="dark">DARK</button>
-          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
-        </div>
+      <div class="drawer-top"><span class="micro">DISPLAY MODE</span><span class="drawer-skin"><span class="only-day">DAY · MODEL KIT</span><span class="only-night">NIGHT · LIGHT TABLE</span></span></div>
+      <div class="mode-switch" role="group" aria-label="Display mode">
+        <button type="button" class="mode-key" data-mode="system">AUTO</button>
+        <button type="button" class="mode-key" data-mode="light">DAY</button>
+        <button type="button" class="mode-key" data-mode="dark">NIGHT</button>
+        <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
       </div>
       <div class="drawer-block">
         <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
@@ -67,194 +72,299 @@
 </header>
 
 <main>
-<div class="page">
+<div class="page home-page">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">MoonBit CLI framework · zero I/O</p>
+      <p class="eyebrow"><span class="eyebrow-tag"><span class="only-day">Kit 04</span><span class="only-night">Sheet 04</span></span><span class="only-day">MoonBit CLI framework · zero I/O</span><span class="only-night">MoonBit CLI framework · pure parse</span></p>
       <h1 class="hero-title">
-        <span class="line">Patch</span>
-        <span class="line accent">every</span>
-        <span class="line outline">flag.</span>
+        <span class="only-day">Snap it<br><span class="outline">together.</span></span>
+        <span class="only-night">The top<br><span class="grad">sheet</span> wins.<br><span class="dim">It says so.</span></span>
       </h1>
-      <p class="hero-lede">One declarative <strong>Spec</strong> resolves command-line arguments, environment variables, config records, and presets through a strict lattice. Help text, typed values, structured diagnostics, and completion scripts for four shells all come from the same wiring.</p>
-      <div class="btn-row hero-actions">
-        <a class="btn btn-primary" href="./playground.html">Open the patchbay</a>
-        <a class="btn btn-quiet" href="./guide.html">Read the guide</a>
+      <p class="lede">
+        <span class="only-day"><strong>mooncli</strong> is a command-line scaffold that arrives on four runners: <strong>preset</strong>, <strong>config</strong>, <strong>environment</strong>, and <strong>argv</strong>. Every flag, option, positional, and subcommand is a numbered part. Snap the layers in order, read a typed value, and ask <code>layer_of()</code> which runner supplied it. Help, structured refusals, and four shell completion decals come in the box.</span>
+        <span class="only-night">A command line can be laid down from four sources: preset, config, environment, and argv. <strong>mooncli</strong> stacks them like transparencies on a light table. The highest sheet covers the rest, the value comes back typed, and <code>layer_of()</code> tells you which sheet supplied it. Help, diagnostics, and four shell completion scripts come off the same table.</span>
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="./playground.html"><span class="only-day">Open the patchbay</span><span class="only-night">Open the table</span> <span class="arr">→</span></a>
+        <a class="btn" href="./guide.html"><span class="only-day">Read the manual</span><span class="only-night">Read the guide</span></a>
       </div>
-      <div class="install-strip">
-        <span class="install-cmd">moon add moonbitstack/mooncli</span>
-        <a class="micro" href="https://mooncakes.io/docs/moonbitstack/mooncli">mooncakes package</a>
+      <div class="install">
+        <span class="bag-tag"><span class="only-day">Parts bag A</span><span class="only-night">Install</span></span>
+        <span class="bag-prompt" aria-hidden="true">$</span><code id="heroInstall">moon add moonbitstack/mooncli</code>
+        <button class="copy-key" type="button" data-copy="#heroInstall">COPY</button>
       </div>
     </div>
-    <div class="hero-art">
-      <svg class="hero-svg" viewBox="0 0 460 500" role="img" aria-label="Four layer jacks patched into one resolved output jack">
-        <title>Preset, Config, Env and Cli jacks patched into a single Resolved output</title>
-        <rect class="plate" x="8" y="8" width="444" height="484" rx="5"/>
-        <rect class="plate-inner" x="16" y="16" width="428" height="468" rx="3"/>
-        <circle class="screw" cx="32" cy="32" r="5.5"/>
-        <line class="slit" x1="29" y1="32" x2="35" y2="32"/>
-        <circle class="screw" cx="428" cy="32" r="5.5"/>
-        <line class="slit" x1="425" y1="32" x2="431" y2="32"/>
-        <circle class="screw" cx="32" cy="468" r="5.5"/>
-        <line class="slit" x1="29" y1="468" x2="35" y2="468"/>
-        <circle class="screw" cx="428" cy="468" r="5.5"/>
-        <line class="slit" x1="425" y1="468" x2="431" y2="468"/>
 
-        <text class="svg-title" x="48" y="64">Signal arbiter</text>
-        <text class="svg-micro" x="48" y="84">MC-04 · precedence merge · moonknob</text>
-        <circle cx="356" cy="62" r="4" fill="var(--accent)"/>
-        <text class="svg-micro" x="366" y="66">LIVE</text>
-        <line class="divider" x1="44" y1="100" x2="416" y2="100"/>
-
-        <path class="cable c-preset" d="M86 148 C196 148 250 238 352 238"/>
-        <path class="cable c-config" d="M86 218 C192 218 262 238 352 238"/>
-        <path class="cable c-env" d="M86 288 C196 288 262 238 352 238"/>
-        <path class="cable c-cli" d="M86 358 C204 358 250 238 352 238"/>
-        <path class="cable-flow c-preset" d="M86 148 C196 148 250 238 352 238"/>
-        <path class="cable-flow c-config" d="M86 218 C192 218 262 238 352 238" style="animation-delay:-0.8s"/>
-        <path class="cable-flow c-env" d="M86 288 C196 288 262 238 352 238" style="animation-delay:-1.6s"/>
-        <path class="cable-flow c-cli" d="M86 358 C204 358 250 238 352 238" style="animation-delay:-2.3s"/>
+    <div class="hero-art only-day" role="img" aria-label="Day skin: a model-kit sprue with four colour-coded runners for preset, config, env and cli snapping into one assembled command">
+      <svg class="sprue-svg" viewBox="0 0 640 520" aria-hidden="true">
+        <defs>
+          <linearGradient id="kt-plastic" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbfdfd"/><stop offset=".36" stop-color="#dde7ea"/><stop offset=".62" stop-color="#bccbd1"/><stop offset="1" stop-color="#eef4f6"/>
+          </linearGradient>
+          <linearGradient id="kt-gloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="kt-shadow" x="-12%" y="-12%" width="124%" height="130%">
+            <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1b3542" flood-opacity=".2"/>
+          </filter>
+          <filter id="kt-pshadow" x="-15%" y="-20%" width="130%" height="150%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#16212b" flood-opacity=".16"/>
+          </filter>
+        </defs>
+        <g filter="url(#kt-shadow)">
+          <rect x="22" y="34" width="596" height="382" rx="22" fill="none" stroke="#33444f" stroke-opacity=".28" stroke-width="24"/>
+          <rect x="22" y="34" width="596" height="382" rx="22" fill="none" stroke="url(#kt-plastic)" stroke-width="20"/>
+          <rect x="22" y="34" width="596" height="382" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2" transform="translate(0,-2)"/>
+        </g>
+        <rect x="26" y="8" width="126" height="26" rx="8" fill="url(#kt-plastic)" stroke="#33444f" stroke-opacity=".3" stroke-width="1.2"/>
+        <text x="89" y="25" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" letter-spacing="1.2" fill="#24323c">MCLI-04 · SPRUE A</text>
+        <text x="48" y="72" font-family="DM Mono, monospace" font-size="8.4" letter-spacing="1" fill="#5c6c78">FOUR RUNNERS · ONE COMMAND</text>
+        <text x="592" y="72" text-anchor="end" font-family="DM Mono, monospace" font-size="8.4" letter-spacing="1" fill="#5c6c78">NO GLUE · NO REFLECTION</text>
 
         <g>
-          <circle class="jack-outer" cx="86" cy="148" r="20"/>
-          <circle class="jack-inner" cx="86" cy="148" r="10"/>
-          <circle class="dot-preset" cx="86" cy="148" r="3"/>
-          <text class="svg-label" x="126" y="139">Preset</text>
-          <text class="svg-note" x="126" y="124">library defaults</text>
+          <line x1="48" y1="112" x2="592" y2="112" stroke="#98a5ad" stroke-width="6" stroke-linecap="round"/>
+          <g filter="url(#kt-pshadow)">
+            <rect x="58" y="90" width="114" height="44" rx="9" fill="#e9eef0" stroke="#40525d" stroke-opacity=".55" stroke-width="1.2"/>
+            <rect x="182" y="90" width="122" height="44" rx="9" fill="#f5f8f9" stroke="#40525d" stroke-opacity=".55" stroke-width="1.2"/>
+            <rect x="314" y="90" width="128" height="44" rx="9" fill="#e9eef0" stroke="#40525d" stroke-opacity=".55" stroke-width="1.2"/>
+            <rect x="452" y="90" width="126" height="44" rx="9" fill="#f5f8f9" stroke="#40525d" stroke-opacity=".55" stroke-width="1.2"/>
+          </g>
+          <rect x="64" y="93" width="102" height="9" rx="4.5" fill="url(#kt-gloss)"/>
+          <rect x="188" y="93" width="110" height="9" rx="4.5" fill="url(#kt-gloss)"/>
+          <rect x="320" y="93" width="116" height="9" rx="4.5" fill="url(#kt-gloss)"/>
+          <rect x="458" y="93" width="114" height="9" rx="4.5" fill="url(#kt-gloss)"/>
+          <text x="70" y="110" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".8" fill="#41535f">P-01 · PRESET</text>
+          <text x="70" y="124" font-family="DM Mono, monospace" font-size="8.2" fill="#5c6c78">runner 01</text>
+          <text x="192" y="118" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="#16212b">port 8080</text>
+          <text x="326" y="110" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#41535f">P-02 · DEFAULT</text>
+          <text x="326" y="124" font-family="DM Mono, monospace" font-size="8.2" fill="#5c6c78">default_val</text>
+          <text x="464" y="110" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#41535f">P-03 · BASE</text>
+          <text x="464" y="124" font-family="DM Mono, monospace" font-size="8.2" fill="#5c6c78">library preset</text>
         </g>
         <g>
-          <circle class="jack-outer" cx="86" cy="218" r="20"/>
-          <circle class="jack-inner" cx="86" cy="218" r="10"/>
-          <circle class="dot-config" cx="86" cy="218" r="3"/>
-          <text class="svg-label" x="126" y="209">Config</text>
-          <text class="svg-note" x="126" y="194">config record</text>
+          <line x1="48" y1="188" x2="592" y2="188" stroke="#2f6bff" stroke-width="6" stroke-linecap="round"/>
+          <g filter="url(#kt-pshadow)">
+            <rect x="58" y="166" width="114" height="44" rx="9" fill="#dbe6ff" stroke="#224899" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="182" y="166" width="122" height="44" rx="9" fill="#eef3ff" stroke="#224899" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="314" y="166" width="128" height="44" rx="9" fill="#dbe6ff" stroke="#224899" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="452" y="166" width="126" height="44" rx="9" fill="#eef3ff" stroke="#224899" stroke-opacity=".6" stroke-width="1.2"/>
+          </g>
+          <rect x="64" y="169" width="102" height="9" rx="4.5" fill="url(#kt-gloss)" opacity=".7"/>
+          <rect x="188" y="169" width="110" height="9" rx="4.5" fill="url(#kt-gloss)" opacity=".7"/>
+          <text x="70" y="186" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".8" fill="#1f3f86">C-01 · CONFIG</text>
+          <text x="70" y="200" font-family="DM Mono, monospace" font-size="8.2" fill="#3b5da8">runner 02</text>
+          <text x="192" y="194" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="#16212b">port 8000</text>
+          <text x="326" y="186" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#1f3f86">C-02 · RECORD</text>
+          <text x="326" y="200" font-family="DM Mono, monospace" font-size="8.2" fill="#3b5da8">config map</text>
+          <text x="464" y="186" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#1f3f86">C-03 · KEY</text>
+          <text x="464" y="200" font-family="DM Mono, monospace" font-size="8.2" fill="#3b5da8">config_key</text>
         </g>
         <g>
-          <circle class="jack-outer" cx="86" cy="288" r="20"/>
-          <circle class="jack-inner" cx="86" cy="288" r="10"/>
-          <circle class="dot-env" cx="86" cy="288" r="3"/>
-          <text class="svg-label" x="126" y="279">Env</text>
-          <text class="svg-note" x="126" y="264">environment map</text>
+          <line x1="48" y1="264" x2="592" y2="264" stroke="#1fa774" stroke-width="6" stroke-linecap="round"/>
+          <g filter="url(#kt-pshadow)">
+            <rect x="58" y="242" width="114" height="44" rx="9" fill="#d5f0e1" stroke="#176c4d" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="182" y="242" width="122" height="44" rx="9" fill="#ecf8f1" stroke="#176c4d" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="314" y="242" width="128" height="44" rx="9" fill="#d5f0e1" stroke="#176c4d" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="452" y="242" width="126" height="44" rx="9" fill="#ecf8f1" stroke="#176c4d" stroke-opacity=".6" stroke-width="1.2"/>
+          </g>
+          <rect x="64" y="245" width="102" height="9" rx="4.5" fill="url(#kt-gloss)" opacity=".7"/>
+          <rect x="188" y="245" width="110" height="9" rx="4.5" fill="url(#kt-gloss)" opacity=".7"/>
+          <text x="70" y="262" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".8" fill="#155f45">E-01 · ENV</text>
+          <text x="70" y="276" font-family="DM Mono, monospace" font-size="8.2" fill="#2f7a5d">runner 03</text>
+          <text x="192" y="270" font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="#16212b">8500</text>
+          <text x="326" y="262" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#155f45">E-02 · ENV MAP</text>
+          <text x="326" y="276" font-family="DM Mono, monospace" font-size="8.2" fill="#2f7a5d">WORKER_PORT</text>
+          <text x="464" y="262" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#155f45">E-03 · VAR</text>
+          <text x="464" y="276" font-family="DM Mono, monospace" font-size="8.2" fill="#2f7a5d">explicit map</text>
         </g>
         <g>
-          <circle class="jack-outer" cx="86" cy="358" r="20"/>
-          <circle class="jack-inner" cx="86" cy="358" r="10"/>
-          <circle class="dot-cli" cx="86" cy="358" r="3"/>
-          <text class="svg-label" x="126" y="349">Cli</text>
-          <text class="svg-note" x="126" y="334">argv tokens</text>
+          <line x1="48" y1="340" x2="592" y2="340" stroke="#ff6a2c" stroke-width="9" stroke-linecap="round"/>
+          <g filter="url(#kt-pshadow)">
+            <rect x="58" y="318" width="114" height="44" rx="9" fill="#ff6a2c" stroke="#8f3410" stroke-opacity=".75" stroke-width="1.3"/>
+            <rect x="182" y="318" width="122" height="44" rx="9" fill="#fff3ec" stroke="#c44a17" stroke-width="1.5"/>
+            <rect x="314" y="318" width="128" height="44" rx="9" fill="#ffe2d2" stroke="#c44a17" stroke-opacity=".8" stroke-width="1.2"/>
+            <rect x="452" y="318" width="126" height="44" rx="9" fill="#fff3ec" stroke="#c44a17" stroke-opacity=".8" stroke-width="1.2"/>
+          </g>
+          <rect x="64" y="321" width="102" height="9" rx="4.5" fill="url(#kt-gloss)" opacity=".55"/>
+          <text x="70" y="338" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".8" fill="#fff7f1">L-01 · CLI</text>
+          <text x="70" y="352" font-family="DM Mono, monospace" font-size="8.2" fill="#ffe4d5">RUNNER 04 · WINS</text>
+          <text x="192" y="346" font-family="Archivo, sans-serif" font-weight="900" font-size="17" fill="#16212b">--port 9090</text>
+          <text x="326" y="338" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#8f3410">L-02 · ARGV</text>
+          <text x="326" y="352" font-family="DM Mono, monospace" font-size="8.2" fill="#a64820">first free token</text>
+          <text x="464" y="338" font-family="DM Mono, monospace" font-size="8.2" letter-spacing=".6" fill="#8f3410">L-03 · LAYER</text>
+          <text x="464" y="352" font-family="DM Mono, monospace" font-size="8.2" fill="#a64820">layer_of = Cli</text>
+          <g stroke="#ff6a2c" stroke-width="2" stroke-linecap="round">
+            <path d="M38 312 L30 304"/><path d="M170 306 L176 296"/><path d="M40 356 L30 362"/>
+          </g>
+          <circle cx="164" cy="330" r="3.4" fill="#ffd35c" stroke="#16212b" stroke-width=".8"/>
+        </g>
+        <text x="48" y="396" font-family="DM Mono, monospace" font-size="8.2" letter-spacing="1" fill="#5c6c78">FRAME A · SPEC PARTS · SNAP IN ORDER</text>
+        <text x="592" y="396" text-anchor="end" font-family="DM Mono, monospace" font-size="8.2" letter-spacing="1" fill="#5c6c78">4 RUNNERS → 1 RESULT</text>
+        <path d="M320 424 V440 M313 434 L320 442 L327 434" fill="none" stroke="#16212b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g filter="url(#kt-shadow)">
+          <rect x="100" y="450" width="440" height="54" rx="15" fill="#ffffff" stroke="#16212b" stroke-width="1.8"/>
+        </g>
+        <rect x="116" y="462" width="6" height="30" rx="3" fill="#ff6a2c"/>
+        <text x="134" y="483" font-family="Archivo, sans-serif" font-weight="800" font-size="21" letter-spacing="-.02em" fill="#16212b">worker --port 9090</text>
+        <rect x="452" y="465" width="72" height="23" rx="6" fill="#16212b"/>
+        <text x="488" y="480" text-anchor="middle" font-family="DM Mono, monospace" font-size="7.6" letter-spacing=".8" fill="#ffffff">SNAPPED</text>
+      </svg>
+    </div>
+
+    <div class="hero-art only-night" role="img" aria-label="Night skin: four translucent sheets for preset, config, env and cli stacked on a light table, with the cli sheet on top reading port = 9090">
+      <svg class="stack-svg" viewBox="0 0 660 456" aria-hidden="true">
+        <defs>
+          <radialGradient id="lt-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#58e0e8" stop-opacity=".34"/><stop offset="1" stop-color="#58e0e8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="lt-cli" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#58e0e8" stop-opacity=".26"/><stop offset=".55" stop-color="#14506e" stop-opacity=".34"/><stop offset="1" stop-color="#0a1e2d" stop-opacity=".72"/>
+          </linearGradient>
+          <filter id="lt-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#000000" flood-opacity=".5"/>
+          </filter>
+          <filter id="lt-soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="26"/>
+          </filter>
+        </defs>
+        <ellipse cx="330" cy="240" rx="280" ry="170" fill="url(#lt-glow)" filter="url(#lt-soft)"/>
+        <text x="644" y="22" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4" fill="#bfe4ef">LIGHT TABLE 04</text>
+        <text x="644" y="38" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.2" fill="#6f93a5">LAYER STACK / 1:1</text>
+        <text x="644" y="54" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.2" fill="#6f93a5">PRESET &lt; CONFIG &lt; ENV &lt; CLI</text>
+
+        <g filter="url(#lt-shadow)">
+          <rect x="24" y="188" width="430" height="226" rx="16" fill="#8ca0ac" fill-opacity=".1" stroke="#bed2dc" stroke-opacity=".24"/>
+          <line x1="62" y1="198" x2="62" y2="404" stroke="#ffffff" stroke-opacity=".14"/>
+          <text transform="translate(48 388) rotate(-90)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.4" fill="#cfe3ec" opacity=".85">PRESET · 8080</text>
+          <line x1="86" y1="266" x2="410" y2="266" stroke="#ffffff" stroke-opacity=".07"/>
+          <line x1="86" y1="310" x2="360" y2="310" stroke="#ffffff" stroke-opacity=".07"/>
+
+          <rect x="64" y="160" width="430" height="226" rx="16" fill="#5d8dff" fill-opacity=".14" stroke="#7aa0ff" stroke-opacity=".42"/>
+          <line x1="102" y1="170" x2="102" y2="376" stroke="#ffffff" stroke-opacity=".14"/>
+          <text transform="translate(88 368) rotate(-90)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.4" fill="#dbe6ff" opacity=".85">CONFIG · 8000</text>
+          <line x1="126" y1="246" x2="450" y2="246" stroke="#ffffff" stroke-opacity=".07"/>
+
+          <rect x="104" y="132" width="430" height="226" rx="16" fill="#41d69b" fill-opacity=".13" stroke="#5ad6ab" stroke-opacity=".42"/>
+          <line x1="142" y1="142" x2="142" y2="348" stroke="#ffffff" stroke-opacity=".14"/>
+          <text transform="translate(128 336) rotate(-90)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.4" fill="#d8f6e8" opacity=".85">ENV · 8500</text>
+          <line x1="166" y1="214" x2="490" y2="214" stroke="#ffffff" stroke-opacity=".07"/>
         </g>
 
-        <circle class="out-ring" cx="380" cy="238" r="27"/>
-        <circle class="out-core" cx="380" cy="238" r="15"/>
-        <circle class="out-led" cx="380" cy="238" r="5"/>
-        <text class="svg-label" x="380" y="293" text-anchor="middle">Resolved</text>
-        <text class="svg-note" x="380" y="309" text-anchor="middle">winning source kept</text>
+        <g filter="url(#lt-shadow)">
+          <rect x="148" y="96" width="456" height="264" rx="16" fill="url(#lt-cli)" stroke="#78f0f8" stroke-opacity=".82" stroke-width="1.2"/>
+          <rect x="148" y="96" width="456" height="264" rx="16" fill="none" stroke="#baf7fb" stroke-opacity=".3"/>
+          <line x1="194" y1="108" x2="194" y2="348" stroke="#ffffff" stroke-opacity=".16"/>
+          <text transform="translate(178 326) rotate(-90)" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6" fill="#eaf7ff">CLI · 9090</text>
+          <circle cx="172" cy="116" r="4" fill="#071620" stroke="#c6f4f9" stroke-opacity=".75" stroke-width="1"/>
+          <circle cx="580" cy="116" r="4" fill="#071620" stroke="#c6f4f9" stroke-opacity=".75" stroke-width="1"/>
+          <circle cx="172" cy="340" r="4" fill="#071620" stroke="#c6f4f9" stroke-opacity=".75" stroke-width="1"/>
+          <circle cx="580" cy="340" r="4" fill="#071620" stroke="#c6f4f9" stroke-opacity=".75" stroke-width="1"/>
+          <text x="210" y="126" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4" fill="#c9e4ee">SHEET 04 / ARGV TOKENS</text>
+          <rect x="512" y="108" width="78" height="20" rx="10" fill="#58e0e8"/>
+          <text x="551" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" letter-spacing="1.1" fill="#03151c">TOP · WINS</text>
+          <text x="210" y="188" font-family="Sora, sans-serif" font-weight="600" font-size="42" letter-spacing="-1.6" fill="#f4fdff">port = 9090</text>
+          <text x="210" y="216" font-family="IBM Plex Mono, monospace" font-size="10.4" fill="#a6cbd9">--port 9090 · parsed from StringView, read as Int</text>
+          <line x1="210" y1="304" x2="584" y2="304" stroke="#81cce6" stroke-opacity=".24"/>
+          <text x="210" y="330" font-family="IBM Plex Mono, monospace" font-size="9.4" letter-spacing=".8" fill="#9abccb">LAYER_OF("PORT") → <tspan fill="#58e0e8">CLI</tspan></text>
+          <text x="584" y="330" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.6" letter-spacing="1" fill="#9abccb">ZERO FILESYSTEM I/O</text>
+        </g>
 
-        <line class="divider" x1="44" y1="422" x2="416" y2="422"/>
-        <text class="svg-micro" x="48" y="446">LATTICE</text>
-        <text x="112" y="446" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;fill:var(--ink-2)">preset &lt; config &lt; env &lt; cli</text>
-        <circle cx="392" cy="443" r="4" fill="var(--layer-cli)"/>
-        <text class="svg-micro" x="402" y="446">OUT</text>
+        <rect x="20" y="396" width="616" height="48" rx="12" fill="#081621" fill-opacity=".82" stroke="#81cce6" stroke-opacity=".36"/>
+        <line x1="224" y1="406" x2="224" y2="434" stroke="#81cce6" stroke-opacity=".2"/>
+        <line x1="438" y1="406" x2="438" y2="434" stroke="#81cce6" stroke-opacity=".2"/>
+        <text x="38" y="414" font-family="IBM Plex Mono, monospace" font-size="7.4" letter-spacing="1.2" fill="#6f93a5">GET_INT("PORT")</text>
+        <text x="38" y="433" font-family="IBM Plex Mono, monospace" font-size="11" fill="#58e0e8">Some(9090)</text>
+        <text x="242" y="414" font-family="IBM Plex Mono, monospace" font-size="7.4" letter-spacing="1.2" fill="#6f93a5">LAYER_OF("PORT")</text>
+        <text x="242" y="433" font-family="IBM Plex Mono, monospace" font-size="11" fill="#58e0e8">Cli</text>
+        <text x="456" y="414" font-family="IBM Plex Mono, monospace" font-size="7.4" letter-spacing="1.2" fill="#6f93a5">SOURCES</text>
+        <text x="456" y="433" font-family="IBM Plex Mono, monospace" font-size="11" fill="#58e0e8">4 → 1</text>
       </svg>
     </div>
   </section>
 
-  <div class="strip-line" aria-hidden="true">
-    <span class="strip-jacks"><i></i><i></i><i></i><i></i></span>
-    <span><b>CLI</b> &gt; <b>ENV</b> &gt; <b>CONFIG</b> &gt; <b>PRESET</b></span>
-    <span>ZERO PROCESS OR FILESYSTEM I/O</span>
-    <span class="strip-jacks"><i></i><i></i><i></i><i></i></span>
-  </div>
-</div>
+  <section class="spec-strip" aria-label="Kit contents">
+    <div class="spec-intro">
+      <b><span class="only-day">Kit contents</span><span class="only-night">Light table 04</span></b>
+      <span><span class="only-day">Everything in the box · zero hidden I/O</span><span class="only-night">Four sheets, one resolved command</span></span>
+    </div>
+    <div class="spec-cell"><b data-src="layers">4</b><span>priority layers</span></div>
+    <div class="spec-cell"><b data-src="shells">4</b><span>shell encoders</span></div>
+    <div class="spec-cell"><b data-src="packages">3</b><span>published packages</span></div>
+    <div class="spec-cell"><b>0</b><span>syscalls in core</span></div>
+  </section>
 
-<div class="rail" aria-hidden="true"></div>
-
-<section class="section" id="front-panel">
-  <div class="page">
-    <header class="section-head">
+  <section class="section" id="layers">
+    <div class="section-head">
       <div>
-        <p class="eyebrow">Front panel</p>
-        <h2 class="section-title">Built to be wired</h2>
+        <p class="eyebrow"><span class="eyebrow-tag"><span class="only-day">Parts</span><span class="only-night">Trace</span></span><span class="only-day">Four runners, one command</span><span class="only-night">Four sheets, one result</span></p>
+        <h2><span class="only-day">Four runners.<br>One command.</span><span class="only-night">Four sheets.<br>One result.</span></h2>
       </div>
-      <p class="section-sub">Pure functions in, values and diagnostics out. Every public piece works on all four MoonBit targets and never touches the process environment behind your back.</p>
-    </header>
-
-    <div class="bays">
-      <article class="module span-7 face screwed">
-        <header class="mod-head">
-          <span class="mod-id">01</span>
-          <h2>Four layers, one winner</h2>
-          <span class="mod-tag">MOONKNOB.MERGE</span>
-        </header>
-        <div class="mod-body">
-          <p>Flags, options, and positionals can arrive from four sources at once. The highest active layer wins and the result remembers which layer it came from, so an application can explain itself instead of guessing.</p>
-          <div class="ladder" role="img" aria-label="Layer precedence: Cli above Env above Config above Preset">
-            <div class="ladder-row" data-layer="cli">
-              <span class="ladder-jack"></span>
-              <span class="ladder-name">Cli</span>
-              <code>--port 9090 &nbsp;·&nbsp; argv token</code>
-              <em>highest</em>
-            </div>
-            <div class="ladder-row" data-layer="env">
-              <span class="ladder-jack"></span>
-              <span class="ladder-name">Env</span>
-              <code>WORKER_PORT=8500</code>
-              <em>env map</em>
-            </div>
-            <div class="ladder-row" data-layer="config">
-              <span class="ladder-jack"></span>
-              <span class="ladder-name">Config</span>
-              <code>port = 8000</code>
-              <em>record</em>
-            </div>
-            <div class="ladder-row" data-layer="preset">
-              <span class="ladder-jack"></span>
-              <span class="ladder-name">Preset</span>
-              <code>default_val = "8080"</code>
-              <em>baseline</em>
-            </div>
-          </div>
-          <div class="ladder-caption">
-            <span>LOWEST PRIORITY AT THE BOTTOM</span>
-            <span>LAYER_OF("PORT") REPORTS THE WINNER</span>
-          </div>
+      <p class="section-sub"><span class="only-day">Each source is a runner of numbered parts. They snap in a fixed order, and the resolved value keeps a note of which runner supplied it.</span><span class="only-night">Each source is a transparent sheet on the table. The highest active sheet covers the rest, and the result still reports which sheet it came from.</span></p>
+    </div>
+    <div class="layer-board">
+      <div class="layer-rows">
+        <div class="layer-row" data-layer="preset">
+          <span class="layer-dot" aria-hidden="true"></span>
+          <div class="layer-name">Preset<span>library baseline</span></div>
+          <code class="layer-code">default_val = "8080"</code>
+          <b class="layer-value">8080</b>
+          <span class="layer-tag">01</span>
         </div>
-      </article>
-
-      <article class="module span-5 face screwed">
-        <header class="mod-head">
-          <span class="mod-id">02</span>
-          <h2>Read the meters</h2>
-          <span class="mod-tag">SIGNAL CHECK</span>
-        </header>
-        <div class="mod-body">
-          <div class="stat-grid">
-            <div class="stat"><span class="stat-num" data-src="layers">4</span><span class="stat-label">priority layers</span></div>
-            <div class="stat"><span class="stat-num accent" data-src="shells">4</span><span class="stat-label">shell encoders</span></div>
-            <div class="stat"><span class="stat-num">0</span><span class="stat-label">hidden syscalls</span></div>
-            <div class="stat"><span class="stat-num" data-src="packages">3</span><span class="stat-label">published packages</span></div>
-          </div>
-          <p><strong>Four build targets</strong> stay green on every commit: wasm, wasm-gc, JavaScript, and native. The root runtime carries no compiler dependency; annotation codegen lives in its own package.</p>
-          <div class="targets" aria-label="Supported targets">
-            <span class="target">wasm</span>
-            <span class="target">wasm-gc</span>
-            <span class="target">js</span>
-            <span class="target">native</span>
-          </div>
+        <div class="layer-row" data-layer="config">
+          <span class="layer-dot" aria-hidden="true"></span>
+          <div class="layer-name">Config<span>configuration record</span></div>
+          <code class="layer-code">config { "port": "8000" }</code>
+          <b class="layer-value">8000</b>
+          <span class="layer-tag">02</span>
         </div>
-      </article>
+        <div class="layer-row" data-layer="env">
+          <span class="layer-dot" aria-hidden="true"></span>
+          <div class="layer-name">Env<span>environment map</span></div>
+          <code class="layer-code">WORKER_PORT = 8500</code>
+          <b class="layer-value">8500</b>
+          <span class="layer-tag">03</span>
+        </div>
+        <div class="layer-row is-winner" data-layer="cli">
+          <span class="layer-dot" aria-hidden="true"></span>
+          <div class="layer-name">Cli<span>argv tokens</span></div>
+          <code class="layer-code">--port 9090</code>
+          <b class="layer-value">9090</b>
+          <span class="layer-tag">04 · wins</span>
+        </div>
+      </div>
+      <aside class="panel layer-note">
+        <h3><span class="only-day">The order never changes.</span><span class="only-night">The top sheet always wins.</span></h3>
+        <p><span class="only-day">A lower runner never masks a higher one. The merge is explicit, and every key records its source so an application can explain itself.</span><span class="only-night">A lower sheet never masks a higher one. The merge is explicit, and every key records its source so an application can explain itself.</span></p>
+        <div class="order-line" aria-label="Resolution order">
+          <span class="order-chip" data-layer="preset">Preset</span><span class="order-sep">&lt;</span>
+          <span class="order-chip" data-layer="config">Config</span><span class="order-sep">&lt;</span>
+          <span class="order-chip" data-layer="env">Env</span><span class="order-sep">&lt;</span>
+          <span class="order-chip" data-layer="cli">Cli</span>
+        </div>
+        <div class="mini-readout">
+          <span>get_int("port") → <b>Some(9090)</b></span>
+          <span>layer_of("port") → <b>Cli</b></span>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-      <article class="module span-6 face screwed">
-        <header class="mod-head">
-          <span class="mod-id">03</span>
-          <h2>Typed by construction</h2>
-          <span class="mod-tag">RESOLVED GETTERS</span>
-        </header>
-        <div class="mod-body">
-          <p>Values stay as strings until you ask for a type. <code>get_int</code>, <code>get_int64</code>, <code>get_double</code>, and <code>get_bool</code> return structured <code>InvalidValue</code> diagnostics with key, expected type, and the value received.</p>
-          <div class="screen">
-            <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>typed.mbt</span><button class="copy-key" type="button" data-copy="#typedCode">COPY</button></div>
-            <pre class="code scroll" data-lang="mbt" id="typedCode"><code>test "typed value or refusal" {
+  <section class="section" id="outputs">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-tag"><span class="only-day">Contents</span><span class="only-night">Outputs</span></span><span class="only-day">Everything in the box</span><span class="only-night">Everything off the table</span></p>
+        <h2><span class="only-day">One spec.<br>Four outputs.</span><span class="only-night">One table.<br>Four outputs.</span></h2>
+      </div>
+      <p class="section-sub"><span class="only-day">A single command declaration feeds typed getters, structured refusals, help text, four completion decals, and annotation-driven decoders.</span><span class="only-night">A single command declaration feeds typed getters, structured refusals, help text, four completion scripts, and annotation-driven decoders.</span></p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="panel feature feature-wide">
+        <div class="feature-head"><span class="mod-id">01</span><h3>Typed by construction</h3><span class="micro"><span class="only-day">Resolved getters</span><span class="only-night">Read typed</span></span></div>
+        <p>Values stay as strings until you ask for a type. <code>get_int</code>, <code>get_int64</code>, <code>get_double</code>, and <code>get_bool</code> return structured <code>InvalidValue</code> diagnostics with the key, the expected type, and the value received.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>typed.mbt</span><button class="copy-key" type="button" data-copy="#typedCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="typedCode"><code>test "typed value or refusal" {
   let spec = @mooncli.Spec::of(
     "worker",
     options=[@mooncli.OptSpec::of("port", short='p', long="port", default_val="8080")],
@@ -272,39 +382,36 @@
     _ => fail("expected Run")
   }
 }</code></pre>
-          </div>
         </div>
       </article>
 
-      <article class="module span-6 face screwed">
-        <header class="mod-head">
-          <span class="mod-id">04</span>
-          <h2>Four shell encoders</h2>
-          <span class="mod-tag">DETERMINISTIC OUTPUT</span>
-        </header>
-        <div class="mod-body">
-          <p>A single <code>complete(spec, shell)</code> call renders the same command tree for each dialect. Scripts are byte-for-byte deterministic, so generated files can be checked into a release pipeline.</p>
-          <div class="shell-bank" aria-label="Completion targets">
-            <div class="shell-key"><i></i>Bash<span>complete -F</span></div>
-            <div class="shell-key"><i></i>Zsh<span>#compdef</span></div>
-            <div class="shell-key"><i></i>Fish<span>complete -c</span></div>
-            <div class="shell-key"><i></i>Pwsh<span>ArgumentCompleter</span></div>
-          </div>
-          <p>Open the <a class="micro" href="./playground.html#completions" style="color:var(--accent-2)">patchbay completion preview</a> to switch shells and inspect the generated scripts live.</p>
+      <article class="panel feature">
+        <div class="feature-head"><span class="mod-id">02</span><h3>Four shells, one call</h3><span class="micro">complete(spec, shell)</span></div>
+        <p>A single <code>complete(spec, shell)</code> call renders the same command tree for each dialect. Output is deterministic, so generated scripts can be checked into a release pipeline.</p>
+        <div class="shell-decals">
+          <div class="decal-card" data-shell="bash"><div class="decal-top"><span class="decal-name">Bash</span><i>READY</i></div><code>complete -F _worker_complete worker</code><span class="decal-kind">completion function</span></div>
+          <div class="decal-card" data-shell="zsh"><div class="decal-top"><span class="decal-name">Zsh</span><i>READY</i></div><code>#compdef worker · _describe</code><span class="decal-kind">compdef script</span></div>
+          <div class="decal-card" data-shell="fish"><div class="decal-top"><span class="decal-name">Fish</span><i>READY</i></div><code>complete -c worker -l port -r</code><span class="decal-kind">command rules</span></div>
+          <div class="decal-card" data-shell="pwsh"><div class="decal-top"><span class="decal-name">Pwsh</span><i>READY</i></div><code>Register-ArgumentCompleter -Native</code><span class="decal-kind">native completer</span></div>
         </div>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>bash · excerpt</span><span class="micro">complete(spec, Bash)</span></div>
+          <pre class="code scroll" data-lang="bash"><code>_worker_complete() {
+  local cur prev cmd
+  cur="${COMP_WORDS[COMP_CWORD]}"
+  COMPREPLY=( $(compgen -W '--port -p --help -h --version -V check' -- "$cur") )
+}
+complete -F _worker_complete worker</code></pre>
+        </div>
+        <p class="micro"><a href="./playground.html#completions">Inspect all four generated scripts in the patchbay →</a></p>
       </article>
 
-      <article class="module span-7 face screwed">
-        <header class="mod-head">
-          <span class="mod-id">05</span>
-          <h2>Derive from annotations</h2>
-          <span class="mod-tag">MOONAST CODEGEN</span>
-        </header>
-        <div class="mod-body">
-          <p>Describe command shape on a struct with <code>#cli.cmd</code>, <code>#cli.flag</code>, <code>#cli.opt</code>, and <code>#cli.arg</code>. The generator emits a <code>cli_spec()</code> builder and a typed <code>from_resolved()</code> decoder that call the very same root runtime.</p>
-          <div class="screen">
-            <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>args.mbt · generator input</span></div>
-            <pre class="code scroll" data-lang="mbt"><code>#cli.cmd(name="serve", about="HTTP worker", version="0.1.0")
+      <article class="panel feature">
+        <div class="feature-head"><span class="mod-id">03</span><h3>Derive from annotations</h3><span class="micro">MoonAST codegen</span></div>
+        <p>Describe the command shape on a struct with <code>#cli.cmd</code>, <code>#cli.flag</code>, <code>#cli.opt</code>, and <code>#cli.arg</code>. The generator emits a <code>cli_spec()</code> builder and a typed <code>from_resolved()</code> decoder that call the very same root runtime.</p>
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>args.mbt · generator input</span><button class="copy-key" type="button" data-copy="#kitAttrCode">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="kitAttrCode"><code>#cli.cmd(name="serve", about="HTTP worker", version="0.1.0")
 pub struct ServeArgs {
   #cli.flag(short="v", about="Verbose logging")
   verbose : Bool
@@ -313,59 +420,44 @@ pub struct ServeArgs {
   #cli.arg(about="Root directory")
   root : String
 }</code></pre>
-          </div>
-          <p class="micro">Output: ServeArgs::cli_spec() and ServeArgs::from_resolved(r) — both compile against mooncli without reflection.</p>
         </div>
       </article>
 
-      <article class="module span-5 face screwed">
-        <header class="mod-head">
-          <span class="mod-id">06</span>
-          <h2>Zero I/O core</h2>
-          <span class="mod-tag">PURE SIGNAL PATH</span>
-        </header>
-        <div class="mod-body">
-          <p>Nothing reads the process environment, filesystem, or terminal inside the library. Pass argv, an env map, and a config map; receive an outcome.</p>
-          <div class="flow" aria-label="Signal path from argv, env and config through Spec.parse to Run, Help, Version or Refused">
-            <div class="flow-box"><b>Input</b>argv[:]<br>env map<br>config map</div>
-            <div class="flow-arrow" aria-hidden="true"></div>
-            <div class="flow-box"><b>Spec.parse</b>resolve layers<br>merge with moonknob<br>typed accessors</div>
-            <div class="flow-arrow" aria-hidden="true"></div>
-            <div class="flow-box"><b>Outcome</b>Run(r)<br>Help(text)<br>Version(text)</div>
-          </div>
+      <article class="panel feature feature-wide">
+        <div class="feature-head"><span class="mod-id">04</span><h3>Zero I/O core</h3><span class="micro">Pure signal path</span></div>
+        <p>Nothing reads the process environment, filesystem, or terminal inside the library. Pass argv, an env map, and a config map; receive an outcome. Subcommands are their own <code>Spec</code> nodes and resolve with the same four layers.</p>
+        <div class="flow" aria-label="Input to Spec.parse to Outcome">
+          <div class="flow-box"><b>Input</b>argv[:]<br>env map<br>config map</div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-box"><b>Spec.parse</b>resolve layers<br>merge with moonknob<br>typed accessors</div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-box"><b>Outcome</b>Run(r)<br>Help(text)<br>Version(text)</div>
+        </div>
+        <div class="core-notes">
+          <div><b>Typed reads</b>get_int · get_int64 · get_double · get_bool</div>
+          <div><b>Refusals</b>InvalidValue · MissingRequired · ParseFailed</div>
+          <div><b>Subcommands</b>each child Spec resolves its own layers</div>
         </div>
       </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="rail" aria-hidden="true"></div>
-
-<section class="section" id="assembly">
-  <div class="page assembly">
-    <div>
-      <p class="eyebrow">Assembly</p>
-      <h2 class="section-title">Three moves to a CLI</h2>
-      <p class="section-sub" style="margin-top:14px">Add the package, declare one command node, and read the resolved value. The same example from the README lives on this page as an executable test.</p>
-      <div class="step-list">
-        <div class="step-item">
-          <span class="step-no">01</span>
-          <div><h3>Add the module</h3><p>Run <code>moon add moonbitstack/mooncli</code> and import <code>moonbitstack/mooncli</code> in <code>moon.pkg</code>.</p></div>
-        </div>
-        <div class="step-item">
-          <span class="step-no">02</span>
-          <div><h3>Declare the spec</h3><p>List flags, options, positionals, and subcommands. Defaults, env names, and config keys live in the same declaration.</p></div>
-        </div>
-        <div class="step-item">
-          <span class="step-no">03</span>
-          <div><h3>Parse and read</h3><p>Call <code>spec.parse(argv, env=..., config=...)</code> and match the outcome. Ask for typed values only when you need them.</p></div>
-        </div>
+  <section class="section" id="start">
+    <div class="assembly">
+      <div class="assembly-copy">
+        <p class="eyebrow"><span class="eyebrow-tag"><span class="only-day">Assembly</span><span class="only-night">The run</span></span><span class="only-day">Three moves to a CLI</span><span class="only-night">One spec, frame by frame</span></p>
+        <h2><span class="only-day">Three moves to a CLI.</span><span class="only-night">From declaration to typed value.</span></h2>
+        <p class="section-sub"><span class="only-day">Add the package, declare one command node, and read the resolved value. The same example lives on this page as an executable test.</span><span class="only-night">Add the package, declare one command node, and read the resolved value. The same example lives on this page as an executable test.</span></p>
+        <ol class="moves">
+          <li><span class="move-no">01</span><div><h3>Add the module</h3><p>Run <code>moon add moonbitstack/mooncli</code> and import <code>moonbitstack/mooncli</code> in <code>moon.pkg</code>.</p></div></li>
+          <li><span class="move-no">02</span><div><h3>Declare the spec</h3><p>List flags, options, positionals, and subcommands. Defaults, env names, and config keys live in the same declaration.</p></div></li>
+          <li><span class="move-no">03</span><div><h3>Parse and read</h3><p>Call <code>spec.parse(argv, env=..., config=...)</code> and match the outcome. Ask for typed values only when you need them.</p></div></li>
+        </ol>
       </div>
-    </div>
-    <div>
-      <div class="screen">
-        <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>tour.mbt</span><button class="copy-key" type="button" data-copy="#homeSample">COPY</button></div>
-        <pre class="code scroll" data-lang="mbt" id="homeSample"><code>test "readme tour" {
+      <div class="assembly-code">
+        <div class="screen">
+          <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>tour.mbt</span><button class="copy-key" type="button" data-copy="#homeSample">COPY</button></div>
+          <pre class="code scroll" data-lang="mbt" id="homeSample"><code>test "readme tour" {
   let spec = @mooncli.Spec::of(
     "worker",
     version="0.1.0",
@@ -381,40 +473,47 @@ pub struct ServeArgs {
     @mooncli.Help(_) | @mooncli.Version(_) => fail("expected Run")
   }
 }</code></pre>
-      </div>
-      <div class="out-label">Observed result</div>
-      <div class="output-block">get_int("port")      → <span class="ok">Some(9090)</span>
+        </div>
+        <div class="out-label">Observed result</div>
+        <div class="output-block">get_int("port")      → <span class="ok">Some(9090)</span>
 layer_of("port")     → <span class="ok">Cli</span>
 config { "port": "8000" } and env { "WORKER_PORT": "8500" } were present
 and still lost to the explicit command-line option.</div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" style="padding-top:10px">
-  <div class="page">
-    <div class="callout">
+  <section class="section callout-section">
+    <div class="panel callout">
       <div>
-        <p class="eyebrow">Live demonstration</p>
-        <h2>Turn the knobs yourself</h2>
-        <p>The patchbay page runs a real JavaScript build of this library compiled from <code>src/examples/browser/</code>. Type a command, edit the environment and config buses, watch the winning layer light up, and flip between four generated completion scripts.</p>
+        <p class="eyebrow"><span class="eyebrow-tag">Live</span><span class="only-day">Interactive patchbay</span><span class="only-night">Real JavaScript build</span></p>
+        <h2><span class="only-day">Try the kit at the bench.</span><span class="only-night">Turn the sheets yourself.</span></h2>
+        <p>The patchbay runs a real JavaScript build of this library compiled from <code>src/examples/browser/</code>. Type a command, edit the environment and config buses, watch the winning layer light up, and flip between four generated completion scripts.</p>
       </div>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="./playground.html">Enter the patchbay</a>
-        <a class="btn btn-quiet" href="./api.html">API reference</a>
+      <div class="actions">
+        <a class="btn primary" href="./playground.html">Open the patchbay <span class="arr">→</span></a>
+        <a class="btn" href="./api.html">API reference</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 </main>
 
-<footer class="rack-foot">
-  <div class="foot-inner">
-    <a class="brand" href="./index.html" aria-label="mooncli home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M81.6 24.7A48 48 0 1 0 81.6 103.3A40 40 0 1 1 81.6 24.7Z"/><rect class="mark-bar" x="86" y="91" width="30" height="10" rx="5"/></svg>
-      <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
-    </a>
-    <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution lattice, and four shell completion encoders for MoonBit.</p>
+<footer class="site-foot">
+  <div class="foot-shell">
+    <div class="foot-brand">
+      <a class="brand" href="./index.html" aria-label="mooncli home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+          <path class="mark-g1" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-10,-8)"/>
+          <path class="mark-g2" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(7,5)"/>
+          <path class="mark-g3" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102" transform="translate(-2,7)"/>
+          <path class="mark-front" d="M42 26 C64 36 82 48 94 64 C82 80 64 92 42 102"/>
+          <path class="mark-cursor" d="M76 108 H106"/>
+        </svg>
+        <span class="brand-text"><span class="brand-name">mooncli</span><span class="brand-sub">specs · layers · shells</span></span>
+      </a>
+      <p class="foot-note">Zero-I/O command-line specifications, a strict four-layer resolution order, and four shell completion encoders for MoonBit.</p>
+    </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="./index.html">Home</a>
       <a href="./guide.html">Guide</a>

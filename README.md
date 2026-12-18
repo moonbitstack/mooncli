@@ -1,9 +1,11 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="88" height="88" alt="mooncli logo">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="mooncli logo">
 </p>
 <h1 align="center">mooncli</h1>
 
 <p align="center"><b>Zero-I/O command-line specifications, a strict four-layer resolution lattice, shell completions, and <code>moonast</code> code generation for MoonBit.</b></p>
+
+<p align="center"><sub>The documentation site ships two skins: a daylight model kit and a night-mode light table.</sub></p>
 
 <p align="center">
   <a href="https://moonbitstack.github.io/mooncli/">Homepage</a> ·

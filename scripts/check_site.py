@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Static checks for the mooncli documentation site.
 
-Verifies the five-piece layout, the generated API coverage, the shared CSS
-contract (scrollbars, selection, ligatures, motion), local links, English-only
-pages, the logo wiring, and the built browser engine.
+Verifies the dual-skin structure (day model kit / night light table), page
+wiring, generated API coverage, the shared CSS contract (scrollbars, selection,
+ligatures, motion, rounded-corner border rules), local links, English-only
+pages, logo wiring, and the built browser engine.
 """
 
 from __future__ import annotations
@@ -12,13 +13,14 @@ import html
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List
+from typing import List
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO_URL = "https://github.com/moonbitstack/mooncli"
 PAGES = ["index.html", "guide.html", "api.html", "playground.html"]
 CJK = re.compile(r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]")
+OLD_MARK = "M81.6 24.7"
 
 failures: List[str] = []
 checks = 0
@@ -79,6 +81,7 @@ def main() -> int:
         "docs/assets/logo.svg",
         "docs/assets/site.css",
         "docs/assets/site.js",
+        "docs/assets/theme-boot.js",
         "docs/assets/playground.js",
         "docs/skills/mooncli/SKILL.md",
         "README.md",
@@ -90,7 +93,7 @@ def main() -> int:
     for rel in required:
         check((ROOT / rel).is_file(), f"missing required file: {rel}")
 
-    # 2. Pages: language, metadata, chrome, links, English-only.
+    # 2. Pages: language, metadata, chrome, skins, links, English-only.
     for name in PAGES:
         path = DOCS / name
         if not path.exists():
@@ -103,21 +106,33 @@ def main() -> int:
         check('name="viewport"' in text, f"{name}: missing viewport")
         check('rel="stylesheet" href="assets/site.css"' in text, f"{name}: missing shared stylesheet")
         check('src="assets/site.js"' in text, f"{name}: missing shared script")
+        check('src="assets/theme-boot.js"' in text, f"{name}: missing theme boot script")
+        check('content="#eaf0ef"' in text and 'content="#050d14"' in text, f"{name}: missing day/night theme-color metadata")
         icon = re.search(r'<link rel="icon" href="([^"]+)"', text)
         check(icon is not None, f"{name}: missing favicon")
         if icon:
             href = html.unescape(icon.group(1))
             check(href.startswith("data:image/svg+xml"), f"{name}: favicon must be an SVG data URI")
             check("xmlns='http://www.w3.org/2000/svg'" in href, f"{name}: favicon data URI needs single-quoted xmlns")
-        header = re.search(r"<header class=\"rack-head\">.*?</header>", text, re.S)
-        footer = re.search(r"<footer class=\"rack-foot\">.*?</footer>", text, re.S)
+            check("%23ffc93c" in href and "%2317140f" in href, f"{name}: favicon does not use the Offset Prompt mark")
+            check(OLD_MARK not in href, f"{name}: favicon still uses the old crescent mark")
+        header = re.search(r'<header class="site-head".*?</header>', text, re.S)
+        footer = re.search(r'<footer class="site-foot".*?</footer>', text, re.S)
         check(header is not None and REPO_URL in header.group(0), f"{name}: header lacks GitHub repository link")
         check(footer is not None and REPO_URL in footer.group(0), f"{name}: footer lacks GitHub repository link")
         check(text.count(REPO_URL) >= 2, f"{name}: expected repository links at top and bottom")
         for target in ("index.html", "guide.html", "api.html", "playground.html", "https://mooncakes.io/docs/moonbitstack/mooncli"):
             check(target in text, f"{name}: missing navigation target {target}")
         check("themeDrawer" in text and 'data-mode="scheduled"' in text, f"{name}: missing four-state theme panel")
+        for mode in ("system", "light", "dark", "scheduled"):
+            check(f'data-mode="{mode}"' in text, f"{name}: missing display mode {mode}")
         check('id="tzInput"' in text, f"{name}: missing IANA timezone field")
+        check("only-day" in text and "only-night" in text, f"{name}: missing dual-skin copy hooks")
+        check("brand-mark" in text and "mark-g1" in text and "mark-cursor" in text, f"{name}: missing Offset Prompt brand mark")
+        check(OLD_MARK not in text and "mark-moon" not in text, f"{name}: old crescent mark residue")
+        current = re.findall(r'class="nav-key is-current"', text)
+        check(len(current) == 1, f"{name}: expected exactly one current nav key, found {len(current)}")
+        check('aria-current="page"' in text, f"{name}: missing aria-current on current nav key")
         check("CHANGE-ME" not in text and "{{" not in text, f"{name}: placeholder residue")
         check(not CJK.search(text), f"{name}: contains non-English CJK characters")
         # Local links resolve.
@@ -130,13 +145,17 @@ def main() -> int:
                 continue
             check((DOCS / clean).exists(), f"{name}: broken local reference {value}")
 
-    # 3. index page wiring.
+    # 3. index page wiring and day/night artwork.
     index = read("docs/index.html")
-    check('class="hero-svg"' in index or "hero-svg" in index, "index.html: missing hero artwork")
+    check('class="sprue-svg"' in index, "index.html: missing day sprue artwork")
+    check('class="stack-svg"' in index, "index.html: missing night light-table artwork")
+    check('class="hero-art only-day"' in index and 'class="hero-art only-night"' in index, "index.html: hero artwork must switch by skin")
     check('href="./playground.html"' in index, "index.html: missing patchbay link")
     check('data-src="layers"' in index and 'data-src="shells"' in index and 'data-src="packages"' in index, "index.html: missing data-src counters")
     check('data-src="version"' in index, "index.html: missing data-src version")
-    check("logo" not in index.lower() or "brand-mark" in index, "index.html: missing brand mark")
+    for snippet_id in ("typedCode", "kitAttrCode", "homeSample"):
+        check(f'id="{snippet_id}"' in index, f"index.html: missing executable snippet #{snippet_id}")
+    check("decal-card" in index and "core-notes" in index, "index.html: missing home kit modules")
 
     # 4. guide structure: eight steps, code blocks, outputs.
     guide = read("docs/guide.html")
@@ -147,17 +166,21 @@ def main() -> int:
     outputs = re.findall(r'class="output-block"', guide)
     check(len(outputs) >= 7, f"guide.html: expected real output panels, found {len(outputs)}")
     check('id="helpOutput"' in guide or "Version outcome: 0.1.0" in guide, "guide.html: missing help output")
+    side_links = re.findall(r'<li><a href="#([^"]+)"><b>(\d+)</b>', guide)
+    check(len(side_links) == 8 and [s[0] for s in side_links] == steps, "guide.html: sidebar links must match the eight steps in order")
 
     # 5. playground wiring.
     play = read("docs/playground.html")
     check('src="assets/playground.js"' in play and 'type="module"' in play, "playground.html: module glue missing")
-    for elem_id in ("cliLine", "envText", "configText", "resolvedList", "diagStatus", "diagBody", "errorBody", "treeRoot", "completionCode", "engineBadge", "engineWarning"):
+    for elem_id in ("cliLine", "envText", "configText", "resolvedList", "diagStatus", "diagBody", "errorBody", "treeRoot", "completionCode", "completionMeta", "engineBadge", "engineBadgeText", "engineWarning"):
         check(f'id="{elem_id}"' in play, f"playground.html: missing element #{elem_id}")
     for shell in ("bash", "zsh", "fish", "pwsh"):
         check(f'data-shell="{shell}"' in play, f"playground.html: missing shell tab {shell}")
     check('data-copy="#completionCode"' in play, "playground.html: missing completion copy key")
     check(len(re.findall(r'class="layer-slot"', play)) == 4, "playground.html: expected four layer slots")
     check(play.count('class="sample-key"') >= 5, "playground.html: expected sample command keys")
+    check('class="deck panel result-panel"' in play, "playground.html: missing resolved output panel")
+    check(play.count('class="deck panel') >= 4, "playground.html: expected four panel decks")
 
     # 6. API coverage against mbti.
     api = read("docs/api.html")
@@ -183,8 +206,12 @@ def main() -> int:
     for decl in mbti_decls:
         check(decl in api_text, f"api.html: public item missing from reference: {decl}")
     check('id="apiFilter"' in api, "api.html: missing filter field")
+    check('id="apiCount"' in api and 'data-total="' in api, "api.html: missing filter counter")
     check('class="api-kind' in api, "api.html: missing item kind chips")
+    check('class="api-side panel"' in api and 'page api-layout' in api, "api.html: missing API layout")
     check("No description." not in api, "api.html: public item without documentation")
+    check(api.count("<path class=\"mark-g1\"") >= 2, "api.html: must repeat the Offset Prompt mark in header and footer")
+    check('data-src="version"' in api or 'version <b>' in api, "api.html: missing version readout")
 
     # 7. CSS contract.
     css = strip_css_comments(read("docs/assets/site.css"))
@@ -208,16 +235,25 @@ def main() -> int:
                 checks += 1
     check("user-drag: none" in css, "site.css: missing drag guard CSS")
     check("display: none !important" in css, "site.css: hidden attribute fallback missing")
-    check("@media (max-width:" in css, "site.css: missing narrow-width media queries")
+    check(re.search(r"@media\s*\(\s*(?:max-width\s*:|width\s*<=)", css) is not None, "site.css: missing narrow-width media queries")
+    check('html[data-theme="light"]' in css and 'html[data-theme="dark"]' in css, "site.css: missing day/night theme token blocks")
+    check('html[data-theme="light"] .only-night' in css and 'html[data-theme="dark"] .only-day' in css, "site.css: missing skin visibility switches")
+    check("--font-sans" in css and "--font-mono" in css and "--accent" in css, "site.css: missing skin typography or accent tokens")
+    check("backdrop-filter" in css and "color-mix(" in css, "site.css: missing modern glass or colour mixing rules")
+    check("rack-head" not in css and "rack-foot" not in css and "E4572E" not in css, "site.css: old module-panel theme residue")
+    check(css.count("{") == css.count("}"), "site.css: unbalanced braces")
 
     # 8. JS guards and theme logic.
     js = read("docs/assets/site.js")
-    check("Ctrl" in js or "ctrlKey" in js, "site.js: missing Ctrl+A guard")
-    check("metaKey" in js and "preventDefault" in js, "site.js: missing selection interception")
+    check("ctrlKey" in js and "metaKey" in js and "preventDefault" in js, "site.js: missing selection interception")
     check("dragstart" in js, "site.js: missing dragstart guard")
     check("sessionStorage" in js and "localStorage" not in js, "site.js: theme/timezone must use sessionStorage only")
     check("scheduled" in js and "hourCycle" in js, "site.js: scheduled theme mode missing timezone hour logic")
+    check('light: "DAY"' in js and 'dark: "NIGHT"' in js, "site.js: display mode labels must be DAY / NIGHT")
     check("at-top" in js, "site.js: missing top-of-page scrollbar state")
+    boot = read("docs/assets/theme-boot.js")
+    check("sessionStorage" in boot and "localStorage" not in boot, "theme-boot.js: must use sessionStorage only")
+    check("hourCycle" in boot and 'dataset.theme' in boot, "theme-boot.js: must pre-apply the day/night skin")
     pjs = read("docs/assets/playground.js")
     for symbol in ("cli_parse", "cli_spec", "cli_completions", "engine/mooncli.js"):
         check(symbol in pjs, f"playground.js: must call engine symbol {symbol}")
@@ -227,8 +263,11 @@ def main() -> int:
     logo = read("docs/assets/logo.svg")
     check('xmlns="http://www.w3.org/2000/svg"' in logo, "logo.svg: missing xmlns")
     check('viewBox="0 0 128 128"' in logo, "logo.svg: unexpected viewBox")
-    check(logo.count("<path") >= 1 and logo.count("<rect") == 1, "logo.svg: expected one crescent path and one cursor bar")
+    check(logo.count("<path") == 5, "logo.svg: expected three ghost paths, one front arc and one cursor")
     check('width="100%"' not in logo and 'height="100%"' not in logo, "logo.svg: must not use a boxed container")
+    check("#ffc93c" in logo and "#ff4d5e" in logo and "#2d6bff" in logo, "logo.svg: missing overprint ghost colours")
+    check("prefers-color-scheme: dark" in logo and "#f6f3ea" in logo, "logo.svg: missing dark-skin front stroke")
+    check(OLD_MARK not in logo and "<rect" not in logo, "logo.svg: old crescent or boxed rect residue")
     readme = read("README.md")
     for url in (
         "https://moonbitstack.github.io/mooncli/",
@@ -239,7 +278,9 @@ def main() -> int:
         "docs/assets/logo.svg",
     ):
         check(url in readme, f"README.md: missing top entry {url}")
+    check("daylight model kit" in readme and "night-mode light table" in readme, "README.md: missing the two-skin site note")
     check(not CJK.search(readme), "README.md: contains non-English CJK characters")
+    check(OLD_MARK not in readme, "README.md: old crescent residue")
 
     # 10. Browser engine artifact.
     engine = DOCS / "engine" / "mooncli.js"
