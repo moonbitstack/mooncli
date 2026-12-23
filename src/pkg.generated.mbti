@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/mooncli"
 
 import {
@@ -74,9 +74,7 @@ pub(all) enum Outcome {
   Version(String)
 }
 
-pub struct Resolved {
-  // private fields
-}
+type Resolved
 pub fn Resolved::count(Self, String) -> Int32
 pub fn Resolved::flag(Self, String) -> Bool
 pub fn Resolved::get_bool(Self, String) -> Bool? raise Refused

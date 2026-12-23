@@ -77,14 +77,16 @@
     <div class="side-filter">
       <label class="micro" for="apiFilter">FILTER ITEMS</label>
       <input class="field" id="apiFilter" type="search" placeholder="Filter by name…" autocomplete="off" spellcheck="false">
-      <div class="side-count-line"><span class="micro"><span id="apiCount" data-total="33">33</span> items</span><span class="micro side-skin"><span class="only-day">MASTER SHEET</span><span class="only-night">LIGHT TABLE</span></span></div>
+      <div class="side-count-line"><span class="micro"><span id="apiCount" data-total="34">34</span> items</span><span class="micro side-skin"><span class="only-day">MASTER SHEET</span><span class="only-night">LIGHT TABLE</span></span></div>
     </div>
     <nav aria-label="Packages">
       <a class="pkg-link" href="#moonbitstack-mooncli-cmd-cligen">mooncli/cmd/cligen<span>0</span></a>
 <a class="pkg-link" href="#moonbitstack-mooncli-codegen">mooncli/codegen<span>3</span></a>
 <div class="side-group"><span class="micro">mooncli/codegen</span><a href="#moonbitstack-mooncli-codegen-cligenerator">CliGenerator</a><a href="#moonbitstack-mooncli-codegen-cligenerator-new">CliGenerator::new</a><a href="#moonbitstack-mooncli-codegen-gen-generator-for-cligenerator">impl @gen.Generator for CliGenerator</a></div>
-<a class="pkg-link" href="#moonbitstack-mooncli">mooncli<span>30</span></a>
-<div class="side-group"><span class="micro">mooncli</span><a href="#moonbitstack-mooncli-complete">complete</a><a href="#moonbitstack-mooncli-refused">Refused</a><a href="#moonbitstack-mooncli-show-for-refused">impl Show for Refused</a><a href="#moonbitstack-mooncli-argspec">ArgSpec</a><a href="#moonbitstack-mooncli-argspec-of">ArgSpec::of</a><a href="#moonbitstack-mooncli-flagspec">FlagSpec</a><a href="#moonbitstack-mooncli-flagspec-of">FlagSpec::of</a><a href="#moonbitstack-mooncli-layer">Layer</a><a href="#moonbitstack-mooncli-show-for-layer">impl Show for Layer</a><a href="#moonbitstack-mooncli-optspec">OptSpec</a><a href="#moonbitstack-mooncli-optspec-of">OptSpec::of</a><a href="#moonbitstack-mooncli-outcome">Outcome</a><a href="#moonbitstack-mooncli-resolved">Resolved</a><a href="#moonbitstack-mooncli-resolved-count">Resolved::count</a><a href="#moonbitstack-mooncli-resolved-flag">Resolved::flag</a><a href="#moonbitstack-mooncli-resolved-get-bool">Resolved::get_bool</a><a href="#moonbitstack-mooncli-resolved-get-double">Resolved::get_double</a><a href="#moonbitstack-mooncli-resolved-get-int">Resolved::get_int</a><a href="#moonbitstack-mooncli-resolved-get-int64">Resolved::get_int64</a><a href="#moonbitstack-mooncli-resolved-get-string">Resolved::get_string</a><a href="#moonbitstack-mooncli-resolved-get-strings">Resolved::get_strings</a><a href="#moonbitstack-mooncli-resolved-layer-of">Resolved::layer_of</a><a href="#moonbitstack-mooncli-resolved-require-string">Resolved::require_string</a><a href="#moonbitstack-mooncli-resolved-subcommand">Resolved::subcommand</a><a href="#moonbitstack-mooncli-shell">Shell</a><a href="#moonbitstack-mooncli-show-for-shell">impl Show for Shell</a><a href="#moonbitstack-mooncli-spec">Spec</a><a href="#moonbitstack-mooncli-spec-help">Spec::help</a><a href="#moonbitstack-mooncli-spec-of">Spec::of</a><a href="#moonbitstack-mooncli-spec-parse">Spec::parse</a></div>
+<a class="pkg-link" href="#moonbitstack-mooncli-laws">mooncli/laws<span>2</span></a>
+<div class="side-group"><span class="micro">mooncli/laws</span><a href="#moonbitstack-mooncli-laws-law-exit-code-bounds">law_exit_code_bounds</a><a href="#moonbitstack-mooncli-laws-law-verbosity-monotone">law_verbosity_monotone</a></div>
+<a class="pkg-link" href="#moonbitstack-mooncli">mooncli<span>29</span></a>
+<div class="side-group"><span class="micro">mooncli</span><a href="#moonbitstack-mooncli-complete">complete</a><a href="#moonbitstack-mooncli-refused">Refused</a><a href="#moonbitstack-mooncli-show-for-refused">impl Show for Refused</a><a href="#moonbitstack-mooncli-argspec">ArgSpec</a><a href="#moonbitstack-mooncli-argspec-of">ArgSpec::of</a><a href="#moonbitstack-mooncli-flagspec">FlagSpec</a><a href="#moonbitstack-mooncli-flagspec-of">FlagSpec::of</a><a href="#moonbitstack-mooncli-layer">Layer</a><a href="#moonbitstack-mooncli-show-for-layer">impl Show for Layer</a><a href="#moonbitstack-mooncli-optspec">OptSpec</a><a href="#moonbitstack-mooncli-optspec-of">OptSpec::of</a><a href="#moonbitstack-mooncli-outcome">Outcome</a><a href="#moonbitstack-mooncli-resolved-count">Resolved::count</a><a href="#moonbitstack-mooncli-resolved-flag">Resolved::flag</a><a href="#moonbitstack-mooncli-resolved-get-bool">Resolved::get_bool</a><a href="#moonbitstack-mooncli-resolved-get-double">Resolved::get_double</a><a href="#moonbitstack-mooncli-resolved-get-int">Resolved::get_int</a><a href="#moonbitstack-mooncli-resolved-get-int64">Resolved::get_int64</a><a href="#moonbitstack-mooncli-resolved-get-string">Resolved::get_string</a><a href="#moonbitstack-mooncli-resolved-get-strings">Resolved::get_strings</a><a href="#moonbitstack-mooncli-resolved-layer-of">Resolved::layer_of</a><a href="#moonbitstack-mooncli-resolved-require-string">Resolved::require_string</a><a href="#moonbitstack-mooncli-resolved-subcommand">Resolved::subcommand</a><a href="#moonbitstack-mooncli-shell">Shell</a><a href="#moonbitstack-mooncli-show-for-shell">impl Show for Shell</a><a href="#moonbitstack-mooncli-spec">Spec</a><a href="#moonbitstack-mooncli-spec-help">Spec::help</a><a href="#moonbitstack-mooncli-spec-of">Spec::of</a><a href="#moonbitstack-mooncli-spec-parse">Spec::parse</a></div>
 
     </nav>
   </aside>
@@ -95,10 +97,10 @@
       <h1><span class="only-day">Every part,<br>listed.</span><span class="only-night">Every name,<br>on the table.</span></h1>
       <p>This page is generated from each package's <code>pkg.generated.mbti</code> and the <code>///</code> comments above the declarations. Every public type, function, method, value, error, and impl emitted by the compiler appears below.</p>
       <div class="api-meta-row">
-        <span class="meta-chip">version <b data-src="version">0.1.2</b></span>
-        <span class="meta-chip"><b>3</b> packages</span>
-        <span class="meta-chip"><b>33</b> public items</span>
-        <span class="meta-chip"><b>6</b> structs · <b>3</b> enums · <b>1</b> errors · <b>19</b> functions · <b>4</b> impls</span>
+        <span class="meta-chip">version <b data-src="version">0.2.0</b></span>
+        <span class="meta-chip"><b>4</b> packages</span>
+        <span class="meta-chip"><b>34</b> public items</span>
+        <span class="meta-chip"><b>5</b> structs · <b>3</b> enums · <b>1</b> errors · <b>21</b> functions · <b>4</b> impls</span>
       </div>
     </header>
 
@@ -120,8 +122,16 @@ struct annotations into strongly typed `@mooncli.Spec` builders and `Resolved` d
 <article class="api-item" id="moonbitstack-mooncli-codegen-gen-generator-for-cligenerator" data-search="moonbitstack/mooncli/codegen @gen.Generator for CliGenerator pub impl @gen.Generator for CliGenerator Translate annotated structs into `cli_spec()` and `from_resolved()` definitions."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#moonbitstack-mooncli-codegen-gen-generator-for-cligenerator</span></div><pre class="api-sig scroll"><code>pub impl @gen.Generator for CliGenerator</code></pre><div class="api-doc"><p>Translate annotated structs into <code>cli_spec()</code> and <code>from_resolved()</code> definitions.</p></div></article>
 </div>
 </section>
+<section class="api-package" id="moonbitstack-mooncli-laws">
+<header class="pkg-head"><span class="pkg-index">03</span><h2>moonbitstack/mooncli/laws</h2><span class="pkg-source">2 items</span></header>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="moonbitstack-mooncli-laws-law-exit-code-bounds" data-search="moonbitstack/mooncli/laws law_exit_code_bounds pub fn law_exit_code_bounds(Int32) -&gt; Bool Clamping any process exit status stays within `[0, 255]`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-laws-law-exit-code-bounds</span></div><pre class="api-sig scroll"><code>pub fn law_exit_code_bounds(Int32) -&gt; Bool</code></pre><div class="api-doc"><p>Clamping any process exit status stays within <code>[0, 255]</code>.</p></div></article>
+<article class="api-item" id="moonbitstack-mooncli-laws-law-verbosity-monotone" data-search="moonbitstack/mooncli/laws law_verbosity_monotone pub fn law_verbosity_monotone(Int32) -&gt; Bool Raising verbosity strictly increases the level while below its ceiling."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-laws-law-verbosity-monotone</span></div><pre class="api-sig scroll"><code>pub fn law_verbosity_monotone(Int32) -&gt; Bool</code></pre><div class="api-doc"><p>Raising verbosity strictly increases the level while below its ceiling.</p></div></article>
+</div>
+</section>
 <section class="api-package" id="moonbitstack-mooncli">
-<header class="pkg-head"><span class="pkg-index">03</span><h2>moonbitstack/mooncli</h2><span class="pkg-source">30 items</span></header>
+<header class="pkg-head"><span class="pkg-index">04</span><h2>moonbitstack/mooncli</h2><span class="pkg-source">29 items</span></header>
 <p>Zero-IO command-line interface framework over moonbitlang/core/argparse and 4-layer configuration merging (Preset &lt; Config &lt; Env &lt; Cli) via moonknob, plus deterministic shell completions without compiler AST dependencies.</p>
 <div class="api-section-label">Values</div>
 <div class="api-list">
@@ -222,16 +232,13 @@ struct annotations into strongly typed `@mooncli.Spec` builders and `Resolved` d
   Run(Resolved)
   Help(String)
   Version(String)
-} Result of parsing CLI arguments without performing I/O."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#moonbitstack-mooncli-outcome</span></div><pre class="api-sig scroll"><code>pub(all) enum Outcome {
+}
+type Resolved Result of parsing CLI arguments without performing I/O."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#moonbitstack-mooncli-outcome</span></div><pre class="api-sig scroll"><code>pub(all) enum Outcome {
   Run(Resolved)
   Help(String)
   Version(String)
-}</code></pre><div class="api-doc"><p>Result of parsing CLI arguments without performing I/O.</p><div class="api-members"><div class="api-member"><code>Run (Resolved)</code><span>Parsing succeeded; values are ready to read.</span></div><div class="api-member"><code>Help (String)</code><span>Help was requested; carries rendered help text.</span></div><div class="api-member"><code>Version (String)</code><span>Version was requested; carries rendered version text.</span></div></div></div></article>
-<article class="api-item" id="moonbitstack-mooncli-resolved" data-search="moonbitstack/mooncli Resolved pub struct Resolved {
-  // private fields
-} Resolved value map tracking each key&#x27;s winning layer (`Preset &lt; Config &lt; Env &lt; Cli`)."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#moonbitstack-mooncli-resolved</span></div><pre class="api-sig scroll"><code>pub struct Resolved {
-  // private fields
-}</code></pre><div class="api-doc"><p>Resolved value map tracking each key&#x27;s winning layer (<code>Preset &lt; Config &lt; Env &lt; Cli</code>).</p></div></article>
+}
+type Resolved</code></pre><div class="api-doc"><p>Result of parsing CLI arguments without performing I/O.</p><div class="api-members"><div class="api-member"><code>Run (Resolved)</code><span>Parsing succeeded; values are ready to read.</span></div><div class="api-member"><code>Help (String)</code><span>Help was requested; carries rendered help text.</span></div><div class="api-member"><code>Version (String)</code><span>Version was requested; carries rendered version text.</span></div></div></div></article>
 <article class="api-item" id="moonbitstack-mooncli-resolved-count" data-search="moonbitstack/mooncli Resolved::count pub fn Resolved::count(Self, String) -&gt; Int32 Lookup an occurrence count for counted flags (such as `-vvv`)."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-count</span></div><pre class="api-sig scroll"><code>pub fn Resolved::count(Self, String) -&gt; Int32</code></pre><div class="api-doc"><p>Lookup an occurrence count for counted flags (such as <code>-vvv</code>).</p></div></article>
 <article class="api-item" id="moonbitstack-mooncli-resolved-flag" data-search="moonbitstack/mooncli Resolved::flag pub fn Resolved::flag(Self, String) -&gt; Bool Lookup a boolean flag value."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-flag</span></div><pre class="api-sig scroll"><code>pub fn Resolved::flag(Self, String) -&gt; Bool</code></pre><div class="api-doc"><p>Lookup a boolean flag value.</p></div></article>
 <article class="api-item" id="moonbitstack-mooncli-resolved-get-bool" data-search="moonbitstack/mooncli Resolved::get_bool pub fn Resolved::get_bool(Self, String) -&gt; Bool? raise Refused Parse a boolean flag or string option (`true`/`false`/`1`/`0`/`yes`/`no`)."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonbitstack-mooncli-resolved-get-bool</span></div><pre class="api-sig scroll"><code>pub fn Resolved::get_bool(Self, String) -&gt; Bool? raise Refused</code></pre><div class="api-doc"><p>Parse a boolean flag or string option (<code>true</code>/<code>false</code>/<code>1</code>/<code>0</code>/<code>yes</code>/<code>no</code>).</p></div></article>
@@ -307,7 +314,7 @@ struct annotations into strongly typed `@mooncli.Spec` builders and `Resolved` d
       <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">GitHub ↗</a>
     </nav>
     <div class="foot-meta">
-      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.1.2</span></span>
+      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.2.0</span></span>
       <span>Back to the repository on GitHub: <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">github.com/moonbitstack/mooncli</a></span>
     </div>
   </div>

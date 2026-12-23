@@ -215,12 +215,12 @@ pub fn Spec::of(
 
 ///|
 /// Resolved value map tracking each key's winning layer (`Preset < Config < Env < Cli`).
-pub struct Resolved {
-  priv flags : Map[String, Bool]
-  priv counts : Map[String, Int32]
-  priv values : Map[String, Array[String]]
-  priv layers : Map[String, Layer]
-  priv sub : (String, Resolved)?
+struct Resolved {
+  flags : Map[String, Bool]
+  counts : Map[String, Int32]
+  values : Map[String, Array[String]]
+  layers : Map[String, Layer]
+  sub : (String, Resolved)?
 }
 
 ///|

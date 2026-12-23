@@ -1,10 +1,10 @@
 name = "moonbitstack/mooncli"
 
-version = "0.1.2"
+version = "0.2.0"
 
 import {
   "moonbitstack/moonknob@0.3.1",
-  "moonbitstack/moonast@0.3.3",
+  "moonbitstack/moonast@0.4.0",
 }
 
 readme = "README.md"
@@ -21,7 +21,9 @@ keywords = [
   "shell",
   "codegen",
   "moonast",
-  "moonbit",
+  "clap",
+  "cobra",
+  "commander",
 ]
 
 description = "Zero-IO command-line interface framework, 4-layer config merging, shell completions, and moonast codegen for MoonBit."

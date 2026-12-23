@@ -24,7 +24,7 @@ DECL_FN = re.compile(
     r"^\s*pub(?:\([a-z]+\))?\s+(?:async\s+)?fn\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)"
 )
 DECL_TYPE = re.compile(
-    r"^\s*pub(?:\([a-z]+\))?\s+(?:struct|enum|suberror|typealias|trait)\s+([A-Za-z0-9_]+)"
+    r"^\s*(?:pub(?:\([a-z]+\))?\s+)?(?:struct|enum|suberror|typealias|trait)\s+([A-Za-z0-9_]+)"
 )
 DECL_IMPL = re.compile(r"^\s*pub\s+impl\s+(.+?)\s+for\s+([A-Za-z0-9_]+)")
 FIELD = re.compile(r"^\s*([a-z_][A-Za-z0-9_]*)\s*:\s*(.+?)\s*$")
@@ -214,6 +214,7 @@ def parse_mbti(pkg_dir: Path) -> List[Dict[str, object]]:
             kind = "fn"
             name = ""
             m = re.match(r"pub(?:\([a-z]+\))?\s+struct\s+([A-Za-z0-9_]+)", decl)
+            m_type = re.match(r"type\s+([A-Za-z0-9_]+)", decl)
             m_enum = re.match(r"pub(?:\([a-z]+\))?\s+enum\s+([A-Za-z0-9_]+)", decl)
             m_err = re.match(r"pub(?:\([a-z]+\))?\s+suberror\s+([A-Za-z0-9_]+)", decl)
             m_fn = re.match(
@@ -223,6 +224,8 @@ def parse_mbti(pkg_dir: Path) -> List[Dict[str, object]]:
             members: List[Tuple[str, str]] = []
             if m:
                 kind, name = "struct", m.group(1)
+            elif m_type:
+                kind, name = "struct", m_type.group(1)
             elif m_enum:
                 kind, name = "enum", m_enum.group(1)
             elif m_err:
