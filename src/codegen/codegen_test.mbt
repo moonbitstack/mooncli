@@ -23,3 +23,22 @@ test "CliGenerator renders spec and typed struct decoder from #cli attributes" {
   assert_true(rendered.contains("ServeArgs::from_resolved"))
   assert_true(rendered.contains("require_string(\"root\")"))
 }
+
+///|
+test "CliGenerator renders enum subcommand router from #cli.subcmd" {
+  let src =
+    #|#cli.cmd(name="tool", version="0.3.0", about="Multi-command CLI")
+    #|pub enum ToolCmd {
+    #|  #cli.subcmd(name="serve", args="ServeArgs")
+    #|  Serve(ServeArgs)
+    #|  #cli.subcmd(name="status", about="Show daemon status")
+    #|  Status
+    #|}
+  let rendered = @gen.render(@codegen.CliGenerator::new(), [("cmd.mbt", src)])
+  assert_true(rendered.contains("ToolCmd::cli_spec()"))
+  assert_true(rendered.contains("ServeArgs::cli_spec()"))
+  assert_true(rendered.contains("\"status\""))
+  assert_true(rendered.contains("ToolCmd::from_resolved"))
+  assert_true(rendered.contains("Serve(ServeArgs::from_resolved(sub_r))"))
+  assert_true(rendered.contains("MissingRequired(\"subcommand\")"))
+}

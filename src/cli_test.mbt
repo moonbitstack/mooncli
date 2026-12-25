@@ -164,3 +164,36 @@ test "Deterministic completion scripts for Bash, Zsh, Fish, Pwsh" {
     pwsh.contains("Register-ArgumentCompleter -Native -CommandName 'moontool'"),
   )
 }
+
+///|
+test "negatable --no-<flag>, validate_choices, and help_width wrapping" {
+  let spec = sample_spec()
+  // --no-dry-run overrides Env/Config true back to false at Layer::Cli
+  match
+    spec.parse(["--no-dry-run"][:], config={ "dry_run": "true" }, env={
+      "TOOL_DRY": "true",
+    }) {
+    @mooncli.Run(r) => {
+      assert_false(r.flag("dry_run"))
+      assert_eq(r.layer_of("dry_run"), Some(@mooncli.Cli))
+    }
+    _ => fail("expected Run")
+  }
+  // validate_choices accepts valid choice and rejects invalid choice
+  match spec.parse(["-t", "fast"][:]) {
+    @mooncli.Run(r) => {
+      spec.validate_choices(r, { "tag": ["fast", "safe"] })
+      let refused = try {
+        spec.validate_choices(r, { "tag": ["safe", "strict"] })
+        false
+      } catch {
+        @mooncli.InvalidValue(key="tag", got="fast", ..) => true
+        _ => false
+      }
+      assert_true(refused)
+    }
+    _ => fail("expected Run")
+  }
+  let wrapped = spec.help_width(width=40)
+  assert_true(wrapped.contains("moontool"))
+}

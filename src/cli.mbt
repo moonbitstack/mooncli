@@ -361,6 +361,7 @@ fn resolve_matches(
   matches : @argparse.Matches,
   env : Map[String, String],
   config : Map[String, String],
+  negated : Map[String, Bool],
 ) -> Resolved raise Refused {
   let flags : Map[String, Bool] = Map([])
   let counts : Map[String, Int32] = Map([])
@@ -400,6 +401,10 @@ fn resolve_matches(
     let raw_count = matches.flag_counts.get(f.name).unwrap_or(0).to_int()
     if matches.sources.get(f.name) is Some(Argv) {
       b = matches.flags.get(f.name).unwrap_or(true)
+      layer = Cli
+    }
+    if negated.get(f.name) is Some(true) {
+      b = false
       layer = Cli
     }
     flags.set(f.name, b)
@@ -462,7 +467,9 @@ fn resolve_matches(
       }
       match sub_spec {
         Some(sc) =>
-          Some((sub_name, resolve_matches(sc, sub_matches, env, config)))
+          Some(
+            (sub_name, resolve_matches(sc, sub_matches, env, config, negated)),
+          )
         None => None
       }
     }
@@ -482,16 +489,62 @@ fn parse_bool_str(s : StringView) -> Bool? {
 }
 
 ///|
+fn collect_flag_negations(spec : Spec, out : Map[String, String]) -> Unit {
+  for f in spec.flags {
+    if !f.count {
+      let long_name = f.long.unwrap_or(f.name)
+      out["--no-" + long_name] = f.name
+    }
+  }
+  for sc in spec.subcommands {
+    collect_flag_negations(sc, out)
+  }
+}
+
+///|
+fn extract_negated_flags(
+  spec : Spec,
+  argv : ArrayView[String],
+) -> (Array[String], Map[String, Bool]) {
+  let neg_map : Map[String, String] = Map([])
+  collect_flag_negations(spec, neg_map)
+  let filtered : Array[String] = []
+  let negated : Map[String, Bool] = Map([])
+  let mut past_sep = false
+  for tok in argv {
+    if tok == "--" {
+      past_sep = true
+      filtered.push(tok)
+      continue
+    }
+    if !past_sep {
+      match neg_map.get(tok) {
+        Some(fname) => {
+          negated[fname] = true
+          continue
+        }
+        None => ()
+      }
+    }
+    filtered.push(tok)
+  }
+  (filtered, negated)
+}
+
+///|
 /// Parse command-line arguments and merge `Preset < Config < Env < Cli` without I/O.
+/// Boolean flags automatically accept `--no-<long>` to explicitly negate Env/Config
+/// defaults at the `Cli` precedence layer.
 pub fn Spec::parse(
   self : Spec,
   argv : ArrayView[String],
   env~ : Map[String, String] = Map([]),
   config~ : Map[String, String] = Map([]),
 ) -> Outcome raise Refused {
+  let (clean_argv, negated) = extract_negated_flags(self, argv)
   let cmd = self.to_argparse()
-  match cmd.parse_outcome(argv~, env~) {
-    Parsed(m) => Run(resolve_matches(self, m, env, config))
+  match cmd.parse_outcome(argv=clean_argv[:], env~) {
+    Parsed(m) => Run(resolve_matches(self, m, env, config, negated))
     Help(text) => Help(text)
     Version(text) => Version(text)
     Failed(err) => raise ParseFailed("\{err}")
@@ -502,6 +555,86 @@ pub fn Spec::parse(
 /// Render generated help text for this command specification.
 pub fn Spec::help(self : Spec) -> String {
   self.to_argparse().render_help()
+}
+
+///|
+fn wrap_line(line : String, width : Int32) -> Array[String] {
+  if width < 20 || line.length() <= width {
+    return [line]
+  }
+  let mut indent = 0
+  let chars = line.to_array()
+  while indent < chars.length() && chars[indent] == ' ' {
+    indent += 1
+  }
+  let pad = String::make(if indent < width - 10 { indent } else { 2 }, ' ')
+  let words : Array[String] = []
+  let cur = StringBuilder()
+  for i = indent; i < chars.length(); i = i + 1 {
+    if chars[i] == ' ' {
+      if !cur.is_empty() {
+        words.push(cur.to_string())
+        cur.reset()
+      }
+    } else {
+      cur.write_char(chars[i])
+    }
+  }
+  if !cur.is_empty() {
+    words.push(cur.to_string())
+  }
+  if words.is_empty() {
+    return [line]
+  }
+  let out : Array[String] = []
+  let buf = StringBuilder()
+  buf.write_string(pad)
+  buf.write_string(words[0])
+  for i = 1; i < words.length(); i = i + 1 {
+    let w = words[i]
+    if buf.to_string().length() + 1 + w.length() > width {
+      out.push(buf.to_string())
+      buf.reset()
+      buf.write_string(pad)
+      buf.write_string(w)
+    } else {
+      buf.write_char(' ')
+      buf.write_string(w)
+    }
+  }
+  out.push(buf.to_string())
+  out
+}
+
+///|
+/// Render help text wrapped to a terminal column `width` (minimum 20 columns).
+pub fn Spec::help_width(self : Spec, width~ : Int32 = 80) -> String {
+  let raw = self.help()
+  let out : Array[String] = []
+  for ln in raw.split("\n") {
+    for wrapped in wrap_line(ln.to_owned(), width) {
+      out.push(wrapped)
+    }
+  }
+  out.join("\n")
+}
+
+///|
+/// Validate resolved option values against allowed choice sets, raising
+/// `InvalidValue` on the first disallowed value.
+pub fn Spec::validate_choices(
+  self : Spec,
+  resolved : Resolved,
+  choices : Map[String, Array[String]],
+) -> Unit raise Refused {
+  let _ = self
+  for key, allowed in choices {
+    for v in resolved.get_strings(key) {
+      if !allowed.contains(v) {
+        raise InvalidValue(key~, expected=allowed.join("|"), got=v)
+      }
+    }
+  }
 }
 
 ///|

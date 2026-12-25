@@ -160,9 +160,125 @@ pub impl @gen.Generator for CliGenerator with fn generate(_, decls) {
     .optional("default", Str)
     .optional("required", Bool)
     .optional("multiple", Bool)
+  let subcmd_schema = @attr.Spec::new("cli.subcmd")
+    .optional("name", Str)
+    .optional("about", Str)
+    .optional("args", Type)
 
   let out : Array[@quote.Code] = []
   for decl in decls {
+    if decl is Enum(name~, cases~, attrs~, file~, ..) {
+      let bad = @attr.malformed(attrs, "cli")
+      if bad.length() > 0 {
+        fail("malformed #cli annotation in \{file}: \{bad[0].raw}")
+      }
+      guard @attr.find(attrs, "cli.cmd") is Some(cmd_attr) else { continue }
+      let cmd_args = cmd_schema.bind(cmd_attr, file~)
+      let cmd_name = match cmd_args.str("name") {
+        Some(s) => s
+        None => name.to_lower()
+      }
+      let about_str = cmd_args.str("about").unwrap_or("")
+      let version_code = opt_str_expr(cmd_args.str("version"))
+      let sub_exprs : Array[@quote.Code] = []
+      let arm_codes : Array[@quote.Code] = []
+      for c in cases {
+        let mut sub_name = c.name.to_lower()
+        let mut sub_about = ""
+        let mut payload_ty : String? = None
+        match @attr.find(c.attrs, "cli.subcmd") {
+          Some(sa) => {
+            let sargs = subcmd_schema.bind(sa, file~)
+            if sargs.str("name") is Some(sn) {
+              sub_name = sn
+            }
+            sub_about = sargs.str("about").unwrap_or("")
+            payload_ty = sargs.str("args")
+          }
+          None => ()
+        }
+        match c.payload {
+          Empty => {
+            let sub_spec = @quote.expr(
+                "@mooncli.Spec::of($sname, about=$sabout)",
+              )
+              .set("sname", @quote.string(sub_name))
+              .set("sabout", @quote.string(sub_about))
+              .render()
+            sub_exprs.push(sub_spec)
+            let arm = @quote.cases("Some(($sname, _)) => $V")
+              .set("sname", @quote.string(sub_name))
+              .set("V", @quote.ident(c.name))
+              .render()
+            arm_codes.push(arm)
+          }
+          Tuple(arity=1) => {
+            let ty_name = payload_ty.unwrap_or(c.name + "Args")
+            let sub_spec = @quote.expr("$Sub::cli_spec()")
+              .set("Sub", @quote.ident(ty_name))
+              .render()
+            sub_exprs.push(sub_spec)
+            let arm = @quote.cases(
+                "Some(($sname, sub_r)) => $V($Sub::from_resolved(sub_r))",
+              )
+              .set("sname", @quote.string(sub_name))
+              .set("V", @quote.ident(c.name))
+              .set("Sub", @quote.ident(ty_name))
+              .render()
+            arm_codes.push(arm)
+          }
+          Record(fields=[single]) => {
+            let ty_name = payload_ty.unwrap_or(single.ty.trim().to_owned())
+            let sub_spec = @quote.expr("$Sub::cli_spec()")
+              .set("Sub", @quote.ident(ty_name))
+              .render()
+            sub_exprs.push(sub_spec)
+            let arm = @quote.cases(
+                "Some(($sname, sub_r)) => $V($fname=$Sub::from_resolved(sub_r))",
+              )
+              .set("sname", @quote.string(sub_name))
+              .set("V", @quote.ident(c.name))
+              .set("fname", @quote.ident(single.name))
+              .set("Sub", @quote.ident(ty_name))
+              .render()
+            arm_codes.push(arm)
+          }
+          _ => fail("unsupported #cli.subcmd variant payload on \{c.name}")
+        }
+      }
+      arm_codes.push(
+        @quote.cases("_ => raise @mooncli.MissingRequired(\"subcommand\")").render(),
+      )
+      let enum_tmpl =
+        #|///|
+        #|/// Declarative subcommand CLI specification generated from `#cli.cmd` and `#cli.subcmd`.
+        #|pub fn $T::cli_spec() -> @mooncli.Spec {
+        #|  @mooncli.Spec::of(
+        #|    $cname,
+        #|    version?=$cver,
+        #|    about=$cabout,
+        #|    subcommands=[$subs*],
+        #|  )
+        #|}
+        #|
+        #|///|
+        #|/// Dispatch a resolved subcommand into its strongly typed enum variant.
+        #|pub fn $T::from_resolved(r : @mooncli.Resolved) -> $T raise @mooncli.Refused {
+        #|  match r.subcommand() {
+        #|    $arms* => ()
+        #|  }
+        #|}
+      let enum_code = @quote.items(enum_tmpl)
+        .set("T", @quote.ident(name))
+        .set("cname", @quote.string(cmd_name))
+        .set("cver", version_code)
+        .set("cabout", @quote.string(about_str))
+        .splice("subs", sub_exprs)
+        .splice("arms", arm_codes)
+        .render()
+      out.push(enum_code)
+      continue
+    }
     guard decl is Struct(name~, fields~, attrs~, file~, ..) else { continue }
     let bad = @attr.malformed(attrs, "cli")
     if bad.length() > 0 {

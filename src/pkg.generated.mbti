@@ -107,8 +107,10 @@ pub(all) struct Spec {
   subcommands : Array[Spec]
 }
 pub fn Spec::help(Self) -> String
+pub fn Spec::help_width(Self, width? : Int32) -> String
 pub fn Spec::of(String, version? : String, about? : String, flags? : Array[FlagSpec], options? : Array[OptSpec], positionals? : Array[ArgSpec], subcommands? : Array[Self]) -> Self
 pub fn Spec::parse(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String]) -> Outcome raise Refused
+pub fn Spec::validate_choices(Self, Resolved, Map[String, Array[String]]) -> Unit raise Refused
 
 // Type aliases
 
