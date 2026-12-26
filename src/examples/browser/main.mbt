@@ -389,6 +389,19 @@ fn outcome_to_json(
           "argv": Json::array(argv.map(fn(a) { Json::string(a) })),
           "version": Json::string(text),
         })
+      @mooncli.Complete(cands) =>
+        Json::object({
+          "kind": Json::string("complete"),
+          "argv": Json::array(argv.map(fn(a) { Json::string(a) })),
+          "candidates": Json::array(
+            cands.map(fn(c) {
+              Json::object({
+                "value": Json::string(c.value),
+                "description": Json::string(c.description),
+              })
+            }),
+          ),
+        })
     }
   } catch {
     @mooncli.ParseFailed(msg) =>
@@ -416,6 +429,27 @@ fn outcome_to_json(
         "Provide a value for \{name} on the command line, in the environment, or in the config file.",
         { "key": Json::string(name) },
       )
+    @mooncli.GroupConflict(group~, members~) =>
+      error_json(
+        "GroupConflict",
+        "GroupConflict(group=\"\{group}\", members=[\{members.join(", ")}])",
+        "Pass at most one conflicting option from this group.",
+        { "group": Json::string(group) },
+      )
+    @mooncli.MissingGroup(group~, candidates~) =>
+      error_json(
+        "MissingGroup",
+        "MissingGroup(group=\"\{group}\", candidates=[\{candidates.join(", ")}])",
+        "Provide at least one required member from this group.",
+        { "group": Json::string(group) },
+      )
+    @mooncli.UnclosedQuote(quote~, column~) =>
+      error_json(
+        "UnclosedQuote",
+        "UnclosedQuote(quote='\{quote}', column=\{column})",
+        "Close the quote starting at column \{column}.",
+        { "column": Json::number(column.to_double()) },
+      )
   }
 }
 
@@ -436,7 +470,16 @@ pub fn cli_parse(
   config_text : String,
 ) -> String {
   let spec = demo_spec()
-  let argv = split_argv(line)
+  let argv = @mooncli.split_cmdline(line[:]) catch {
+    @mooncli.UnclosedQuote(quote~, column~) =>
+      return error_json(
+        "UnclosedQuote",
+        "UnclosedQuote(quote='\{quote}', column=\{column})",
+        "Close the quote starting at column \{column}.",
+        { "column": Json::number(column.to_double()) },
+      ).stringify()
+    _ => split_argv(line)
+  }
   let env = parse_kv(env_text)
   let config = parse_kv(config_text)
   outcome_to_json(spec, argv, env, config).stringify()

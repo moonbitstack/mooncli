@@ -3,10 +3,25 @@ package "moonbitstack/mooncli"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
 }
 
 // Values
 pub fn complete(Spec, Shell) -> String
+
+pub fn complete_dynamic(Spec, Shell) -> String
+
+pub fn edit_distance(StringView, StringView) -> Int32
+
+pub fn expand_response_files(ArrayView[String], &ResponseReader, max_depth? : Int32, dialect? : QuoteStyle) -> Array[String] raise Refused
+
+pub fn format_candidates(ArrayView[Candidate], Shell) -> String
+
+pub fn format_suggestion(StringView, String?, example? : String) -> String
+
+pub fn split_cmdline(StringView, dialect? : QuoteStyle) -> Array[String] raise Refused
+
+pub fn suggest(StringView, ArrayView[String], max_distance? : Int32) -> String?
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -14,10 +29,24 @@ pub(all) suberror Refused {
   ParseFailed(String)
   InvalidValue(key~ : String, expected~ : String, got~ : String)
   MissingRequired(String)
+  GroupConflict(group~ : String, members~ : Array[String])
+  MissingGroup(group~ : String, candidates~ : Array[String])
+  UnclosedQuote(quote~ : Char, column~ : Int32)
 }
 pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ArgGroup {
+  name : String
+  members : Array[String]
+  required : Bool
+  multiple : Bool
+  conflicts_with : Array[String]
+  requires : Array[String]
+}
+pub fn ArgGroup::of(String, Array[String], required? : Bool, multiple? : Bool, conflicts_with? : Array[String], requires? : Array[String]) -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) struct ArgSpec {
   name : String
@@ -27,8 +56,41 @@ pub(all) struct ArgSpec {
   default_val : String?
   required : Bool
   multiple : Bool
+  hidden : Bool
+  deprecated : String?
+  value_hint : ValueHint
+  possible_values : Array[String]
+  conflicts_with : Array[String]
+  requires : Array[String]
+  sensitive : Bool
 }
-pub fn ArgSpec::of(String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool) -> Self
+pub fn ArgSpec::of(String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool, hidden? : Bool, deprecated? : String, value_hint? : ValueHint, possible_values? : Array[String], conflicts_with? : Array[String], requires? : Array[String], sensitive? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Candidate {
+  value : String
+  description : String
+}
+pub fn Candidate::of(String, description? : String) -> Self
+pub impl Show for Candidate
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ChoiceParser {
+  choices : Array[String]
+  ignore_case : Bool
+}
+pub fn ChoiceParser::of(Array[String], ignore_case? : Bool) -> Self
+pub fn ChoiceParser::parse_value(Self, StringView, key? : String) -> String raise Refused
+pub fn ChoiceParser::possible_values(Self) -> Array[String]
+pub fn ChoiceParser::type_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ColorMode {
+  Auto
+  Always
+  Never
+}
+pub impl Show for ColorMode
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FlagSpec {
@@ -41,8 +103,16 @@ pub(all) struct FlagSpec {
   default_val : Bool
   count : Bool
   global : Bool
+  negatable : Bool
+  aliases : Array[String]
+  hidden : Bool
+  deprecated : String?
+  heading : String?
+  conflicts_with : Array[String]
+  requires : Array[String]
+  sensitive : Bool
 }
-pub fn FlagSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : Bool, count? : Bool, global? : Bool) -> Self
+pub fn FlagSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : Bool, count? : Bool, global? : Bool, negatable? : Bool, aliases? : Array[String], hidden? : Bool, deprecated? : String, heading? : String, conflicts_with? : Array[String], requires? : Array[String], sensitive? : Bool) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Layer {
@@ -51,7 +121,15 @@ pub(all) enum Layer {
   Env
   Cli
 }
+pub fn Layer::rank(Self) -> Int32
 pub impl Show for Layer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MapResponseReader {
+  files : Map[String, String]
+}
+pub fn MapResponseReader::of(Map[String, String]) -> Self
+pub impl ResponseReader for MapResponseReader
 
 #derive(Eq, @debug.Debug)
 pub(all) struct OptSpec {
@@ -65,25 +143,71 @@ pub(all) struct OptSpec {
   required : Bool
   multiple : Bool
   global : Bool
+  aliases : Array[String]
+  hidden : Bool
+  deprecated : String?
+  heading : String?
+  delimiter : Char?
+  value_hint : ValueHint
+  possible_values : Array[String]
+  conflicts_with : Array[String]
+  requires : Array[String]
+  requires_if : Array[(String, String)]
+  sensitive : Bool
 }
-pub fn OptSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool, global? : Bool) -> Self
+pub fn OptSpec::of(String, short? : Char, long? : String, about? : String, env? : String, config_key? : String, default_val? : String, required? : Bool, multiple? : Bool, global? : Bool, aliases? : Array[String], hidden? : Bool, deprecated? : String, heading? : String, delimiter? : Char, value_hint? : ValueHint, possible_values? : Array[String], conflicts_with? : Array[String], requires? : Array[String], requires_if? : Array[(String, String)], sensitive? : Bool) -> Self
 
 pub(all) enum Outcome {
   Run(Resolved)
   Help(String)
   Version(String)
+  Complete(Array[Candidate])
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum QuoteStyle {
+  Posix
+  PowerShell
+}
+pub impl Show for QuoteStyle
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RangedDouble {
+  min : Double
+  max : Double
+}
+pub fn RangedDouble::of(Double, Double) -> Self
+pub fn RangedDouble::parse_value(Self, StringView, key? : String) -> Double raise Refused
+pub fn RangedDouble::type_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RangedInt {
+  min : Int32
+  max : Int32
+}
+pub fn RangedInt::of(Int32, Int32) -> Self
+pub fn RangedInt::parse_value(Self, StringView, key? : String) -> Int32 raise Refused
+pub fn RangedInt::type_name(Self) -> String
+
 type Resolved
+#alias("_[_]")
+pub fn Resolved::at(Self, String) -> String
 pub fn Resolved::count(Self, String) -> Int32
+pub fn Resolved::explain(Self, redact_env? : Bool) -> String
 pub fn Resolved::flag(Self, String) -> Bool
 pub fn Resolved::get_bool(Self, String) -> Bool? raise Refused
 pub fn Resolved::get_double(Self, String) -> Double? raise Refused
 pub fn Resolved::get_int(Self, String) -> Int32? raise Refused
 pub fn Resolved::get_int64(Self, String) -> Int64? raise Refused
+pub fn[T : ValueParser] Resolved::get_parsed(Self, String) -> T? raise Refused
+pub fn[T : ValueParser] Resolved::get_parsed_all(Self, String) -> Array[T] raise Refused
 pub fn Resolved::get_string(Self, String) -> String?
 pub fn Resolved::get_strings(Self, String) -> ArrayView[String]
+pub fn[T] Resolved::get_with(Self, String, (StringView) -> T raise Refused) -> T? raise Refused
+pub fn Resolved::iter(Self) -> Iter[(String, Array[String])]
 pub fn Resolved::layer_of(Self, String) -> Layer?
+pub fn Resolved::provenance(Self) -> @moonknob.Provenance
+pub fn[T : ValueParser] Resolved::require_parsed(Self, String) -> T raise Refused
 pub fn Resolved::require_string(Self, String) -> String raise Refused
 pub fn Resolved::subcommand(Self) -> (String, Self)?
 
@@ -105,13 +229,54 @@ pub(all) struct Spec {
   options : Array[OptSpec]
   positionals : Array[ArgSpec]
   subcommands : Array[Spec]
+  aliases : Array[String]
+  hidden : Bool
+  deprecated : String?
+  groups : Array[ArgGroup]
 }
+pub fn Spec::complete_words(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String], completer? : &Completer) -> Array[Candidate]
 pub fn Spec::help(Self) -> String
-pub fn Spec::help_width(Self, width? : Int32) -> String
-pub fn Spec::of(String, version? : String, about? : String, flags? : Array[FlagSpec], options? : Array[OptSpec], positionals? : Array[ArgSpec], subcommands? : Array[Self]) -> Self
-pub fn Spec::parse(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String]) -> Outcome raise Refused
+pub fn Spec::help_width(Self, width? : Int32, color? : ColorMode, env? : Map[String, String], is_tty? : Bool) -> String
+pub fn Spec::knob_schema(Self) -> @moonknob.KnobSchema
+pub fn Spec::merge_common(Self, flags? : Array[FlagSpec], options? : Array[OptSpec], groups? : Array[ArgGroup]) -> Self
+pub fn Spec::of(String, version? : String, about? : String, flags? : Array[FlagSpec], options? : Array[OptSpec], positionals? : Array[ArgSpec], subcommands? : Array[Self], aliases? : Array[String], hidden? : Bool, deprecated? : String, groups? : Array[ArgGroup]) -> Self
+pub fn Spec::parse(Self, ArrayView[String], env? : Map[String, String], config? : Map[String, String], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Array[String]], response_reader? : &ResponseReader, completer? : &Completer) -> Outcome raise Refused
+pub fn Spec::to_manpage(Self, section? : Int32, date? : String, source? : String) -> String
+pub fn Spec::to_markdown(Self, heading_level? : Int32) -> String
 pub fn Spec::validate_choices(Self, Resolved, Map[String, Array[String]]) -> Unit raise Refused
+pub fn Spec::validate_groups(Self, Resolved) -> Unit raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ValueHint {
+  Unknown
+  AnyPath
+  FilePath
+  DirPath
+  Url
+  Hostname
+  CommandName
+}
+pub impl Show for ValueHint
 
 // Type aliases
 
 // Traits
+pub(open) trait Completer {
+  fn complete_word(Self, prefix~ : StringView, ctx~ : Resolved) -> Array[Candidate]
+}
+
+pub(open) trait ResponseReader {
+  fn read_response(Self, StringView) -> String?
+}
+
+pub(open) trait ValueParser {
+  fn parse_value(StringView, key~ : String) -> Self raise Refused
+  fn type_name(Self?) -> String = _
+  fn possible_values(Self?) -> Array[String] = _
+  fn value_hint(Self?) -> ValueHint = _
+}
+pub impl ValueParser for Bool
+pub impl ValueParser for Int32
+pub impl ValueParser for Int64
+pub impl ValueParser for Double
+pub impl ValueParser for String

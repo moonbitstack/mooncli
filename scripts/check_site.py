@@ -189,11 +189,11 @@ def main() -> int:
         if "examples" in mbti.relative_to(ROOT / "src").parts:
             continue
         for line in mbti.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"pub(?:\([a-z]+\))?\s+(?:struct|enum|suberror)\s+([A-Za-z0-9_]+)", line)
+            m = re.match(r"pub(?:\([a-z]+\))?\s+(?:struct|enum|suberror|trait)\s+([A-Za-z0-9_]+)", line)
             if m:
                 mbti_decls.append(m.group(1))
                 continue
-            m = re.match(r"pub fn\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)", line)
+            m = re.match(r"pub fn(?:\[[^\]]+\])?\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)", line)
             if m:
                 mbti_decls.append(m.group(1))
                 continue

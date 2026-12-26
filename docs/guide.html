@@ -240,6 +240,7 @@ test "spec shape" {
       <header class="step-head"><span class="step-badge">04</span><h2>Read typed values and refusals</h2></header>
       <div class="step-body">
         <p>Resolved values stay as strings until you ask for a type. Typed getters return an <code>Option</code> for absent keys and raise a structured <code>InvalidValue</code> when a present string cannot be converted.</p>
+        <p>You can also index resolved keys directly with <code>r["port"]</code>, validate bounded ranges via <code>RangedInt</code> / <code>RangedDouble</code> / <code>ChoiceParser</code>, implement the open <code>ValueParser</code> trait for custom types, enforce <code>ArgGroup</code> rules, or inspect all sources with <code>r.explain()</code>.</p>
         <div class="screen">
           <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>typed.mbt</span><button class="copy-key" type="button" data-copy="#typedGuideCode">COPY</button></div>
           <pre class="code scroll" data-lang="mbt" id="typedGuideCode"><code>test "typed reads and refusal" {
@@ -332,6 +333,7 @@ InvalidValue key=port expected=Int got=fast</div>
       <header class="step-head"><span class="step-badge">06</span><h2>Print help and version</h2></header>
       <div class="step-body">
         <p>Passing <code>--help</code> or <code>--version</code> returns <code>Help(text)</code> or <code>Version(text)</code> instead of <code>Run</code>. The same text is available without parsing through <code>spec.help()</code>.</p>
+        <p>Use <code>spec.help_width(width=80, color=@mooncli.Always)</code> for wrapped ANSI output, <code>spec.to_manpage()</code> for UNIX <code>roff</code> manuals, and <code>spec.to_markdown()</code> for recursive CLI reference pages.</p>
         <div class="screen">
           <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>help.mbt</span><button class="copy-key" type="button" data-copy="#helpCode">COPY</button></div>
           <pre class="code scroll" data-lang="mbt" id="helpCode"><code>test "help and version" {
@@ -379,6 +381,7 @@ Task runner
       <header class="step-head"><span class="step-badge">07</span><h2>Emit shell completions</h2></header>
       <div class="step-body">
         <p><code>complete(spec, shell)</code> turns the same command tree into a script for Bash, Zsh, Fish, or PowerShell. Output is deterministic and contains no timestamps or host details.</p>
+        <p>For context-aware runtime completion, pair <code>complete_dynamic(spec, shell)</code> with a custom <code>Completer</code> handled natively by <code>__complete</code>.</p>
         <div class="screen">
           <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>completions.mbt</span><button class="copy-key" type="button" data-copy="#completeCode">COPY</button></div>
           <pre class="code scroll" data-lang="mbt" id="completeCode"><code>test "completion scripts" {
@@ -453,6 +456,7 @@ pub struct ServeArgs {
           <pre class="code scroll" data-lang="bash" id="genCmd"><code>moon run src/cmd/cligen -- -C . src/args.mbt -o src/args.g.mbt</code></pre>
         </div>
         <p>The emitted file contains ordinary MoonBit that calls the root runtime: <code>ServeArgs::cli_spec()</code> returns a <code>Spec</code> and <code>ServeArgs::from_resolved(r)</code> fills the struct from a <code>Resolved</code> or raises <code>Refused</code>. The runtime carries no AST dependency.</p>
+        <p>Use <code>#cli.sub</code> for subcommand enums, <code>#cli.flatten</code> for reusable nested config structs, <code>#cli.group</code> for mutex groups, and <code>#cli.opt(parser=...)</code> for custom <code>ValueParser</code> types.</p>
         <div class="screen">
           <div class="screen-bar"><span class="screen-label"><span class="screen-dots"><i></i><i></i><i></i></span>parity.mbt</span><button class="copy-key" type="button" data-copy="#parityCode">COPY</button></div>
           <pre class="code scroll" data-lang="mbt" id="parityCode"><code>test "declarative and generated specs resolve identically" {
@@ -516,7 +520,7 @@ pub struct ServeArgs {
       <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">GitHub ↗</a>
     </nav>
     <div class="foot-meta">
-      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.3.0</span></span>
+      <span>Apache-2.0 · moonbitstack/mooncli · v<span data-src="version">0.4.0</span></span>
       <span>Back to the repository on GitHub: <a class="foot-gh" href="https://github.com/moonbitstack/mooncli">github.com/moonbitstack/mooncli</a></span>
     </div>
   </div>

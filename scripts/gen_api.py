@@ -21,7 +21,7 @@ SRC = ROOT / "src"
 SECTIONS = ["Values", "Errors", "Types and methods", "Type aliases", "Traits"]
 
 DECL_FN = re.compile(
-    r"^\s*pub(?:\([a-z]+\))?\s+(?:async\s+)?fn\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)"
+    r"^\s*pub(?:\([a-z]+\))?\s+(?:async\s+)?fn(?:\[[^\]]+\])?\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)"
 )
 DECL_TYPE = re.compile(
     r"^\s*(?:pub(?:\([a-z]+\))?\s+)?(?:struct|enum|suberror|typealias|trait)\s+([A-Za-z0-9_]+)"
@@ -151,7 +151,7 @@ def collect_docs(pkg_dir: Path) -> Tuple[Dict[str, str], Dict[str, str]]:
                 if doc_text:
                     item_docs[key] = doc_text
                 matched = True
-            if matched or stripped.startswith(("pub ", "fn ", "test ", "async ", "let ", "const ")):
+            if matched or stripped.startswith(("pub ", "fn ", "test ", "async ", "let ", "const ", "impl ", "priv ")):
                 pending = []
     return item_docs, member_docs
 
@@ -190,7 +190,7 @@ def parse_mbti(pkg_dir: Path) -> List[Dict[str, object]]:
         if stripped == "}" and depth == 0:
             # End of import block before first section; ignore.
             continue
-        if depth == 0 and (raw.startswith("pub") or raw.startswith("#")):
+        if depth == 0 and (raw.startswith("pub") or raw.startswith("#") or raw.startswith("type ")):
             if current is not None:
                 sections[current_section].append(current)  # type: ignore[index]
             current = [raw]
@@ -217,8 +217,9 @@ def parse_mbti(pkg_dir: Path) -> List[Dict[str, object]]:
             m_type = re.match(r"type\s+([A-Za-z0-9_]+)", decl)
             m_enum = re.match(r"pub(?:\([a-z]+\))?\s+enum\s+([A-Za-z0-9_]+)", decl)
             m_err = re.match(r"pub(?:\([a-z]+\))?\s+suberror\s+([A-Za-z0-9_]+)", decl)
+            m_trait = re.match(r"pub(?:\([a-z]+\))?\s+trait\s+([A-Za-z0-9_]+)", decl)
             m_fn = re.match(
-                r"pub(?:\([a-z]+\))?\s+fn\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)", decl
+                r"pub(?:\([a-z]+\))?\s+fn(?:\[[^\]]+\])?\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)", decl
             )
             m_impl = re.match(r"pub\s+impl\s+(.+)$", decl)
             members: List[Tuple[str, str]] = []
@@ -230,6 +231,8 @@ def parse_mbti(pkg_dir: Path) -> List[Dict[str, object]]:
                 kind, name = "enum", m_enum.group(1)
             elif m_err:
                 kind, name = "error", m_err.group(1)
+            elif m_trait:
+                kind, name = "trait", m_trait.group(1)
             elif m_fn:
                 kind, name = "fn", m_fn.group(1)
             elif m_impl:
@@ -277,7 +280,7 @@ def doc_key(item: Dict[str, object]) -> str:
 
 def render_api(packages: List[Dict[str, object]], version: str) -> Tuple[str, int]:
     item_total = 0
-    total_by_kind: Dict[str, int] = {"struct": 0, "enum": 0, "error": 0, "fn": 0, "impl": 0, "item": 0}
+    total_by_kind: Dict[str, int] = {"struct": 0, "enum": 0, "error": 0, "trait": 0, "fn": 0, "impl": 0, "item": 0}
     pkg_blocks: List[str] = []
     side_blocks: List[str] = []
     for pidx, pkg in enumerate(packages, start=1):
@@ -317,6 +320,7 @@ def render_api(packages: List[Dict[str, object]], version: str) -> Tuple[str, in
                     "struct": "k-type",
                     "enum": "k-type",
                     "error": "k-err",
+                    "trait": "k-type",
                     "fn": "k-fn",
                     "impl": "k-impl",
                     "item": "k-type",
@@ -325,6 +329,7 @@ def render_api(packages: List[Dict[str, object]], version: str) -> Tuple[str, in
                     "struct": "struct",
                     "enum": "enum",
                     "error": "error",
+                    "trait": "trait",
                     "fn": "fn",
                     "impl": "impl",
                     "item": "item",
@@ -395,6 +400,7 @@ def render_api(packages: List[Dict[str, object]], version: str) -> Tuple[str, in
         ("struct", "structs"),
         ("enum", "enums"),
         ("error", "errors"),
+        ("trait", "traits"),
         ("fn", "functions"),
         ("impl", "impls"),
     ]:
@@ -600,9 +606,9 @@ def main() -> int:
     api_html, item_total = render_api(packages, version)
     (DOCS / "api.html").write_text(api_html, encoding="utf-8", newline="\n")
 
-    cli_text = (SRC / "cli.mbt").read_text(encoding="utf-8")
+    spec_text = (SRC / "spec.mbt").read_text(encoding="utf-8")
     complete_text = (SRC / "complete.mbt").read_text(encoding="utf-8")
-    m_layer = re.search(r"enum Layer\s*\{(.*?)\}", cli_text, re.S)
+    m_layer = re.search(r"enum Layer\s*\{(.*?)\}", spec_text, re.S)
     layers = len([l for l in m_layer.group(1).splitlines() if l.strip() and not l.strip().startswith(("//", "///", "#"))]) if m_layer else 0
     m_shell = re.search(r"enum Shell\s*\{(.*?)\}", complete_text, re.S)
     shells = len([l for l in m_shell.group(1).splitlines() if l.strip() and not l.strip().startswith(("//", "///", "#"))]) if m_shell else 0

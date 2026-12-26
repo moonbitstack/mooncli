@@ -43,6 +43,7 @@ fn main {
         )
       @mooncli.Help(h) => println(h)
       @mooncli.Version(v) => println(v)
+      @mooncli.Complete(cands) => println("candidates=\{cands.length()}")
     }
   } catch {
     err => println("error: \{err}")

@@ -2,7 +2,13 @@
 package "moonbitstack/mooncli/laws"
 
 // Values
+pub fn law_edit_distance_metric(Int32, Int32, Int32, Int32, Int32, Int32) -> Bool
+
 pub fn law_exit_code_bounds(Int32) -> Bool
+
+pub fn law_group_mutex(Int32, Int32, Int32) -> Bool
+
+pub fn law_layer_dominance(Bool, Bool, Bool, Bool) -> Bool
 
 pub fn law_verbosity_monotone(Int32) -> Bool
 

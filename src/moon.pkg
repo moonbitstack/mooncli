@@ -4,7 +4,6 @@
 // https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html
 
 import {
-  "moonbitlang/core/argparse",
   "moonbitlang/core/string",
   "moonbitstack/moonknob",
 }
